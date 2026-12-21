@@ -3,34 +3,19 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#10090b">
-        <title>Mirror Studio — Beyond the ordinary.</title>
-        <meta name="description" content="Independent Minecraft mod development by Mirror Studio. Explore our released mods.">
-        <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+        <meta name="theme-color" content="#0e1013">
+        <title>Jorik Labs — Minecraft Mods</title>
+        <meta name="description" content="Independent Minecraft mod development by Jorik Labs. Explore our released mods.">
+        <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=jl">
         <link rel="stylesheet" href="./src/styles/tokens.css">
         <link rel="stylesheet" href="./src/styles/home/layout.css">
         <link rel="stylesheet" href="./src/styles/home/motion.css">
         <link rel="stylesheet" href="./src/styles/home/catalog-and-team.css">
         <link rel="stylesheet" href="./src/styles/home/crimson.css">
         <link rel="stylesheet" href="./src/styles/header.css">
+    <link rel="stylesheet" href="./src/styles/studio.css">
     </head>
     <body>
-        <div class="ambient" aria-hidden="true">
-            <div class="beam">
-            </div>
-            <div class="beam b2">
-            </div>
-        </div>
-        <svg class="svgbank" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <filter id="glass-nav" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-                    <feImage id="map-nav" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="24" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="0.7"/>
-                </filter>
-                <filter id="glass-chip" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-                    <feImage id="map-chip" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="0.6"/>
-                </filter>
-            </defs>
-        </svg>
         <div id="headerMount">
         </div>
         <main class="wrap" id="home">
@@ -40,72 +25,14 @@
                         Independent Minecraft development
                     </div>
                     <h1>
-                        <span class="hero-lead" data-i="hero1">Beyond the</span><span data-i="hero2">ordinary.</span>
+                        <span class="hero-lead" data-i="hero1">Jorik</span> <span data-i="hero2">Labs</span>
                     </h1>
                     <p data-i="intro">We build mods that turn familiar worlds into new possibilities. Designed for curiosity, crafted for the way you play.</p>
                     <div class="hero-actions">
-                        <a href="#projects" class="btn primary"><span data-i="explore">Explore projects</span><span class="arrow">↘</span></a><a href="#featured" class="btn secondary" data-i="latest">Featured release</a>
+                        <a href="#projects" class="btn primary"><span data-i="explore">Explore projects</span><span class="arrow">↘</span></a><a href="wiki.html" class="btn secondary" data-i="documentation">Featured release</a>
                     </div>
-                    <div class="hero-note">
-                        <i></i><span data-i="heronote">Independent studio · Built for Minecraft</span>
                     </div>
-                </div>
-                <div class="hero-art" aria-hidden="true">
-                    <svg viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <defs>
-                            <radialGradient id="redHalo"><stop stop-color="#d62b2d" stop-opacity=".35"/><stop offset=".65" stop-color="#8e111c" stop-opacity=".09"/><stop offset="1" stop-color="#210b10" stop-opacity="0"/></radialGradient>
-<linearGradient id="ruby" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffada0"/><stop offset=".19" stop-color="#ec4748"/><stop offset=".43" stop-color="#921d2a"/><stop offset=".53" stop-color="#ef5151"/><stop offset=".8" stop-color="#b51c2d"/><stop offset="1" stop-color="#4b0b16"/></linearGradient>
-<linearGradient id="rubyDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8d2934"/><stop offset=".5" stop-color="#2a080e"/><stop offset="1" stop-color="#cf293d"/></linearGradient>
-<linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8f5"/><stop offset=".25" stop-color="#c6cdd5"/><stop offset=".47" stop-color="#625963"/><stop offset=".59" stop-color="#f6e5e5"/><stop offset="1" stop-color="#596775"/></linearGradient>
-<pattern id="gridRed" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#e7a1a0" stroke-opacity=".1"/></pattern>
-<clipPath id="heroClip"><rect x="35" y="30" width="530" height="450" rx="30"/></clipPath>
-                        </defs>
-                        <rect x="35" y="30" width="530" height="450" rx="30" fill="#1a0c10" fill-opacity=".75" stroke="#f3a4a2" stroke-opacity=".25"/>
-                        <g clip-path="url(#heroClip)">
-                            <rect x="35" y="30" width="530" height="450" fill="url(#redHalo)"/><rect x="35" y="30" width="530" height="450" fill="url(#gridRed)"/><circle cx="300" cy="253" r="184" fill="none" stroke="#e74c4c" stroke-opacity=".25"/><circle cx="300" cy="253" r="155" fill="none" stroke="#ffd4d1" stroke-opacity=".12" stroke-dasharray="2 9"/><path d="M54 253H546M300 50V455" stroke="#f5b5b2" stroke-opacity=".12" stroke-dasharray="3 6"/>
-                            <g class="art-orbit">
-                                <circle cx="300" cy="76" r="4" fill="#62b4d9"/><circle cx="300" cy="430" r="3" fill="#ff7171"/>
-                            </g>
-                            <g class="art-float" transform="translate(0 0)">
-                                <path d="M124 153L158 132L300 241L442 132L476 153L476 354L442 376L300 267L158 376L124 354Z" fill="url(#rubyDark)" stroke="#ff8d86" stroke-opacity=".7"/>
-<path d="M124 153L158 132L300 241L300 283L158 174L158 376L124 354Z" fill="url(#ruby)" stroke="#ffd2c9" stroke-opacity=".65"/>
-<path d="M300 241L442 132L476 153L442 175L300 283Z" fill="url(#silver)" stroke="#f6e7e5" stroke-opacity=".8"/>
-<path d="M300 283L442 175L442 376L408 352L408 235L300 318Z" fill="url(#ruby)" stroke="#ffaaa2" stroke-opacity=".6"/>
-<path d="M158 174L300 283L300 318L192 235L192 352L158 376Z" fill="url(#rubyDark)" stroke="#fa6767" stroke-opacity=".6"/>
-<path d="M158 132L300 241L442 132M300 241V283" fill="none" stroke="#fff1ea" stroke-width="1.5" stroke-opacity=".9"/>
-<path d="M300 241L300 283L300 318" fill="none" stroke="#62b4d9" stroke-width="2"/>
-                            </g>
-                            <g font-family="monospace" font-size="10" letter-spacing="2" fill="#e5b6b7">
-                                <text x="60" y="62">MIRROR / 01</text><text x="540" y="62" text-anchor="end">STUDIO IDENTITY</text><text x="60" y="453">CREATE / EXPLORE / REPEAT</text><text x="540" y="453" text-anchor="end" fill="#62b4d9">● ONLINE</text>
-                            </g>
-                        </g>
-                    </svg>
-                    <div class="hero-chip glass refract">
-                        <div class="chip-icon">
-                            ◈
-                        </div>
-                        <div>
-                            <strong data-i="chipTitle">Made to be different.</strong><small data-i="chipSubtitle">The Mirror Studio approach</small>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="section" id="featured">
-                <div class="section-head">
-                    <div>
-                        <div class="eyebrow" data-i="featuredEyebrow">
-                            In the spotlight
-                        </div>
-                        <h2 data-i="featuredTitle">Featured release.</h2>
-                    </div>
-                    <span class="count" data-i="mostPopular">Most downloaded</span>
-                </div>
-                <div class="feature glass">
-                    <div class="feature-image" id="featureArt">
-                    </div>
-                    <div class="feature-copy" id="featureCopy">
-                    </div>
-                </div>
+                <div class="hero-art" id="viewer"></div>
             </section>
             <section class="section" id="projects">
                 <div class="section-head">
@@ -126,19 +53,37 @@
                     </svg>
                     <span class="sr" data-i="search">Search projects</span><input type="search" id="search" placeholder="Search projects…"></label>
                 </div>
-                <div class="stats-strip glass">
+                <div class="project-grid" id="projectGrid" aria-live="polite">
+                </div><div class="stats-strip glass">
                     <div>
                         <span data-i="totalDownloads">Total downloads</span><strong id="totalDownloads">337</strong>
                     </div>
                     <div class="platform-counts">
-                        <span>CurseForge <b id="cfTotal">251</b></span><span>Modrinth <b id="mrTotal">86+</b></span>
+                        <a href="https://www.curseforge.com/members/neocodder/projects" target="_blank" rel="noopener">CurseForge <b id="cfTotal">251</b> ↗</a>
+                        <a href="https://modrinth.com/organization/mirrors" target="_blank" rel="noopener">Modrinth <b id="mrTotal">86+</b> ↗</a>
                     </div>
                     <div class="stats-source">
-                        <a href="https://www.curseforge.com/members/neocodder/projects" target="_blank" rel="noopener">CurseForge ↗</a><a href="https://modrinth.com/organization/mirrors" target="_blank" rel="noopener">Modrinth ↗</a><span id="statsDate"></span>
+                        <span id="statsDate"></span>
                     </div>
                     <button class="lang" id="refreshStats" data-i="refresh">Refresh stats</button>
                 </div>
-                <div class="project-grid" id="projectGrid" aria-live="polite">
+
+            </section>
+            <section class="section" id="featured">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow" data-i="featuredEyebrow">
+                            In the spotlight
+                        </div>
+                        <h2 data-i="featuredTitle">Featured release.</h2>
+                    </div>
+                    <span class="count" data-i="mostPopular">Most downloaded</span>
+                </div>
+                <div class="feature glass">
+                    <div class="feature-image" id="featureArt">
+                    </div>
+                    <div class="feature-copy" id="featureCopy">
+                    </div>
                 </div>
             </section>
             <section class="section" id="team">
@@ -147,7 +92,7 @@
                         <div class="eyebrow" data-i="teamEyebrow">
                             The people behind the projects
                         </div>
-                        <h2 data-i="teamTitle">Meet the team.</h2><p data-i="teamDesc">The creators shaping Mirror Studio.</p>
+                        <h2 data-i="teamTitle">Meet the team.</h2><p data-i="teamDesc">The creators shaping Jorik Labs.</p>
                     </div>
                     <a class="count" href="https://modrinth.com/organization/mirrors" target="_blank" rel="noopener">MODRINTH ↗</a>
                 </div>
@@ -168,9 +113,9 @@
             <section id="about" class="about glass">
                 <div>
                     <div class="eyebrow" data-i="aboutEyebrow">
-                        Behind the mirror
+                        Inside Jorik Labs
                     </div>
-                    <h2 data-i="aboutTitle">Built with intent.</h2><p data-i="aboutDesc">Mirror Studio is an independent Minecraft development studio. We explore how familiar mechanics can become something new, without losing what makes the game special.</p><a class="btn secondary small" href="https://www.curseforge.com/members/neocodder/projects" target="_blank" rel="noopener"><span data-i="profile">Studio on CurseForge</span> ↗</a>
+                    <h2 data-i="aboutTitle">Built with intent.</h2><p data-i="aboutDesc">Jorik Labs is an independent Minecraft development studio. We explore how familiar mechanics can become something new, without losing what makes the game special.</p><a class="btn secondary small" href="https://www.curseforge.com/members/neocodder/projects" target="_blank" rel="noopener"><span data-i="profile">Studio on CurseForge</span> ↗</a>
                 </div>
                 <div class="principles">
                     <div class="principle">
@@ -194,7 +139,7 @@
                 </div>
             </section>
             <footer class="footer">
-                <span>© 2026 Mirror Studio · neocodder</span><span data-i="unofficial">Independent project. Not affiliated with Mojang or Microsoft.</span>
+                <span>© 2026 Jorik Labs · neocodder</span><span data-i="unofficial">Independent project. Not affiliated with Mojang or Microsoft.</span>
                 <div class="footer-links">
                     <button id="motion" class="lang" aria-pressed="false" data-i="motion">Motion: on</button><a href="#home" data-i="top">Back to top ↑</a>
                 </div>

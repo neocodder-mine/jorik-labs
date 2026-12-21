@@ -1,0 +1,17 @@
+.nav-shell .navtools .btn.primary{box-shadow:none}
+body[data-page=wiki]{--bg:#0e1013;--glass:#17191e;--accent:#ff6056;--muted:#b4b6bd;font-family:'Manrope Variable',sans-serif}
+body[data-page=wiki] .ambient{display:none}
+body[data-page=wiki] .nav-shell .nav{background:#121417;border-radius:12px;box-shadow:none}
+body[data-page=wiki] .layout {padding-top:22px}
+body[data-page=wiki] .nav-shell {top:8px}
+body[data-page=wiki] .mobile-links.open {background:#191b20;border-color:#383a3f}
+#sideToggle[aria-expanded=true] svg {transform:rotate(180deg)}
+@media(max-width:760px) {
+    body[data-page=wiki] .layout {padding-top:16px}
+    body[data-page=wiki] .sidebar {padding:6px 14px}
+    body[data-page=wiki] #sideToggle {display:grid;place-items:center;min-height:44px;width:44px;background:transparent;border:0}
+    body[data-page=wiki] .sidebar.expanded {padding-bottom:14px}
+    body[data-page=wiki] .hero-doc h1 {font-size:clamp(23px,7vw,32px);overflow-wrap:anywhere}
+    body[data-page=wiki] .hero-doc .header-row {align-items:flex-start}
+    body[data-page=wiki] .hero-doc .large {width:clamp(52px,16vw,77px);height:auto;aspect-ratio:1}
+}

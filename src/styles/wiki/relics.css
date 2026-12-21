@@ -369,7 +369,7 @@
     border-radius: 13px;
     overflow: hidden;
     position: relative;
-    background: #1a101c url('assets/relics/missing.png') center/100% 100%;
+    background: #1a101c url('/assets/relics/missing.png') center/100% 100%;
     image-rendering: pixelated;
     box-shadow: 0 8px 20px #0004;
 }

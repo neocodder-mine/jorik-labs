@@ -19,11 +19,12 @@ function render() {
     };
     document.querySelectorAll('.nav-shell [data-i]').forEach(el => el.textContent = labels[el.dataset.i]);
     $('#sideLabel').textContent = L('KNOWLEDGE BASE', 'БАЗА ЗНАНИЙ');
+    $('#sideToggle').setAttribute('aria-label', L('Documentation menu', 'Меню документации'));
     $('#search').placeholder = L('Search documentation', 'Поиск документации');
     $('#search').setAttribute('aria-label', $('#search').placeholder);
     renderSide();
     $('#content').innerHTML = article ? renderArticle() : mod ? catalog() : home();
-    document.title = (article ? loc(article.title) : mod ? mod.name : L('Documentation', 'Документация')) + ' — Mirror Studio';
+    document.title = (article ? loc(article.title) : mod ? mod.name : L('Documentation', 'Документация')) + ' — Jorik Labs';
     const anchors = article ? (relic ? [['progression', L('Progression', 'Прогрессия')], ['loot', L('Loot', 'Добыча')], ['abilities', L('Abilities', 'Способности')], ...relic.abilities.map((a, i) => ['ability-' + i, loc(a.name)])] : article.sections.map((s, i) => ['section-' + i, loc(s.title)])) : [];
     $('#toc').innerHTML = article ? `<span class="eyebrow">${L('ON THIS PAGE', 'НА ЭТОЙ СТРАНИЦЕ')}</span>` + anchors.map(([id, title]) => `<a href="#${id}">${esc(title)}</a>`).join('') : '';
     if (relic) {

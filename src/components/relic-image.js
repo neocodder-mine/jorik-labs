@@ -19,6 +19,6 @@ function relicAttrs(src) {
 }
 const image = (obj, size = '', pixel = false) => {
     const fallback = obj.initial || ((loc(obj.title) || '').split(/\s+/).map(s => s[0]).slice(0, 2).join(''));
-    return `<span class="${pixel ? 'pixel' : 'mod-icon'} ${size}"><span class="initial">${esc(fallback)}</span>${pixel ? '<span class="asset">' : ''}<img alt="${pixel ? esc(loc(obj.title)) : ''}" ${pixel ? relicAttrs(obj.icon) : `src="${esc(obj.icon)}"`} ${pixel ? '' : 'loading="lazy"'} onerror="this.hidden=true">${pixel ? '</span>' : ''}</span>`;
+    return `<span class="${pixel ? 'pixel' : 'mod-icon'} ${size}"><span class="initial">${esc(fallback)}</span>${pixel ? '<span class="asset">' : ''}<img data-mod="${pixel ? '' : esc(obj.id)}" alt="${pixel ? esc(loc(obj.title)) : ''}" ${pixel ? relicAttrs(obj.icon) : `src="${esc(obj.icon)}"`} ${pixel ? '' : 'loading="lazy"'}>${pixel ? '</span>' : ''}</span>`;
 };
 export { animNames, gifFor, syncRelicMotion, relicAttrs, image };

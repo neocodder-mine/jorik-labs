@@ -5,16 +5,19 @@ import { grid, overlay, search } from './dom.js';
 import { render, renderFeature } from './catalog.js';
 import { closeProject, openProject, renderModal } from '../components/project-modal.js';
 import { bindTeam, renderTeam } from './team.js';
-import { lens } from '../components/glass-lens.js';
+
+import { showViewer } from './viewer.jsx';
 import { refreshStats } from '../services/statistics.js';
-import { bindHomeMotion } from './motion.js';
+
 function applyLanguage() {
     document.documentElement.lang = store.language;
     document.querySelectorAll('[data-i]').forEach(el => el.textContent = t(el.dataset.i));
     document.getElementById('lang').textContent = store.language === 'en' ? 'RU' : 'EN';
+    document.getElementById('close').setAttribute('aria-label', store.language === 'ru' ? 'Закрыть' : 'Close');
     search.placeholder = t('search') + '…';
     document.getElementById('motion').textContent = t(store.motionOff ? 'motionOff' : 'motion');
     renderFeature();
+    showViewer();
     render();
     if (store.current) {
         renderModal();
@@ -84,6 +87,7 @@ document.getElementById('motion').onclick = () => {
     catch {
     }
     applyMotion();
+    showViewer();
 };
 const menu = document.getElementById('menu'), mobileLinks = document.getElementById('mobileLinks');
 menu.onclick = () => {
@@ -94,22 +98,25 @@ mobileLinks.addEventListener('click', () => {
     mobileLinks.classList.remove('open');
     menu.setAttribute('aria-expanded', 'false');
 });
-document.querySelectorAll('.navlinks a').forEach(a => a.addEventListener('click', () => {
-    document.querySelectorAll('.navlinks a').forEach(x => x.classList.toggle('active', x === a));
-}));
-function refreshGlass() {
-    if (!CSS.supports('backdrop-filter', 'url(#glass-nav)')) {
-        return;
+const sectionLinks = [...document.querySelectorAll('.navlinks a[href^="#"], .mobile-links a[href^="#"]')];
+const sections = ['projects', 'team', 'about'].map(id => document.getElementById(id));
+let activeSection;
+function updateNavigation() {
+    const marker = document.querySelector('.nav-shell').offsetHeight + 48;
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = atEnd ? 'about' : sections.findLast(section => section.getBoundingClientRect().top <= marker)?.id || 'home';
+    if (activeSection === current) return;
+    activeSection = current;
+    for (const link of sectionLinks) {
+        const active = link.hash === '#' + current;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
     }
-    lens(document.querySelector('.nav'), 'map-nav');
-    lens(document.querySelector('.hero-chip'), 'map-chip');
 }
-if (/Chrome|Chromium|Edg\//.test(navigator.userAgent) && !/(iPhone|iPad)/.test(navigator.userAgent)) {
-    const ro = new ResizeObserver(refreshGlass);
-    ro.observe(document.querySelector('.nav'));
-    ro.observe(document.querySelector('.hero-chip'));
-    refreshGlass();
-}
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
+new ResizeObserver(updateNavigation).observe(grid);
 bindTeam();
 applyLanguage();
 applyMotion();
@@ -120,19 +127,3 @@ setInterval(() => {
         refreshStats();
     }
 }, 300000);
-const copySelector = '.project-body h3,#featureCopy h3,#modalTitle,.project-links a,.card-download,#featureCopy a,.modal-action a,input,textarea,[contenteditable="true"]';
-document.addEventListener('copy', e => {
-    const el = document.activeElement;
-    if (el?.matches('input,textarea,[contenteditable="true"]')) {
-        return;
-    }
-    const sel = getSelection();
-    if (!sel || sel.isCollapsed) {
-        return;
-    }
-    const allowed = n => (n?.nodeType === 1 ? n : n?.parentElement)?.closest(copySelector);
-    if (!allowed(sel.anchorNode) || allowed(sel.anchorNode) !== allowed(sel.focusNode)) {
-        e.preventDefault();
-    }
-});
-bindHomeMotion();

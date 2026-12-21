@@ -13,12 +13,6 @@ function renderTeam() {
         stage.innerHTML = store.members.map((v, i) => `<button class="orbit-person" data-index="${i}" aria-label="${esc(v.name)}"><span>${esc(v.name.slice(0, 2).toUpperCase())}</span>${safeUrl(v.avatar) ? `<img src="${esc(safeUrl(v.avatar))}" alt="" onerror="this.hidden=true">` : ''}</button>`).join('');
     }
     [...stage.children].forEach((el, i) => {
-        const d = (i - store.teamIndex + n) % n, angle = 2 * Math.PI * d / n, depth = Math.cos(angle);
-        el.style.setProperty('--x', Math.sin(angle) * 42 + '%');
-        el.style.setProperty('--y', (-depth * 23) + 'px');
-        el.style.setProperty('--scale', String(.66 + .34 * (depth + 1) / 2));
-        el.style.zIndex = String(Math.round(100 + depth * 50));
-        el.style.opacity = String(.48 + .52 * (depth + 1) / 2);
         el.classList.toggle('selected', i === store.teamIndex);
         el.setAttribute('aria-pressed', String(i === store.teamIndex));
     });

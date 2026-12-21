@@ -1,8 +1,8 @@
-# Mirror Studio
+# Jorik Labs
 
 Independent Minecraft mod development studio. The official website includes the project catalog, team carousel, public statistics, and interactive documentation for each published mod.
 
-**Website:** https://neocodder-mine.github.io/mirror-studio/
+**Website:** https://neocodder-mine.github.io/jorik-labs/
 
 ## Development
 
@@ -27,7 +27,7 @@ Vite generates a static production site in `dist/`. The browser does not need No
 ## Project layout
 
 ```text
-mirror-studio/
+jorik-labs/
 ├── .github/workflows/pages.yml    # GitHub Pages CI and deployment
 ├── public/
 │   ├── assets/                    # Public artwork, favicon, relic PNG/GIF sprites
@@ -63,12 +63,7 @@ mirror-studio/
 
 The workflow installs npm dependencies, checks TypeScript, runs regression tests, optionally refreshes CurseForge statistics, builds the static site and publishes `dist/`. It runs on pushes to `main`, manual dispatch, and hourly scheduled runs. GitHub Pages serves only the built static files.
 
-1. In the existing repository, replace the V12 source with the contents of this V13 directory. Keep the `.git` directory and repository settings. Remove obsolete root CSS/JS files and the old root `assets/` directory once the new `src/` and `public/` folders are present. The new workflow must replace the old `.github/workflows/pages.yml`.
-2. Commit and push to `main`. Do not upload `node_modules/` or `dist/`.
-3. Confirm **Settings → Pages → Source → GitHub Actions**. The existing Pages settings and repository secrets can stay unchanged.
-4. Inspect the **Publish Mirror Studio** run in Actions.
-
-No lockfile is bundled because the npm registry was unreachable in the development environment. The first run uses `npm install`; after a successful local install, commit `package-lock.json` for reproducible builds. The workflow then uses `npm ci` automatically.
+Push to `main` to trigger **Publish Jorik Labs**. GitHub Pages uses GitHub Actions as its source. The build uses `npm ci` with the committed lockfile. Keep `node_modules/` and `dist/` out of Git.
 
 ### Statistics and credentials
 

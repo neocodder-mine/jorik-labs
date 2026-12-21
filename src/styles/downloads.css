@@ -1,0 +1,58 @@
+.mod-actions {
+    container-type: inline-size;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.mod-actions .mod-action, .mod-actions .github {
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: 750 14px/1.3 'Manrope Variable', sans-serif;
+    letter-spacing: -.015em;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #e4e6ec;
+    border: 1px solid #ffffff24;
+    background: #ffffff06;
+    transition: background-color .18s, border-color .18s;
+}
+.mod-actions .curseforge {
+    color: #130f0f;
+    background: #ff6257;
+    border-color: transparent;
+}
+.mod-actions .modrinth {
+    background: #142f26;
+    border-color: #297751;
+    color: #71efa9;
+}
+.mod-actions .mod-docs,.mod-actions .github {
+    margin-left: auto;
+}
+.mod-actions .mod-action:hover,.mod-actions .github:hover {
+    background: #ffffff12;
+    border-color: #ffffff60;
+}
+.mod-actions .curseforge:hover {background:#ff8177}
+.mod-actions .modrinth:hover {background:#194330}
+.mod-actions a:focus-visible {outline: 2px solid #fff; outline-offset: 2px}
+.hero-doc .mod-actions {margin-top: 20px}
+@container (max-width: 470px) {
+    .mod-actions .mod-action,.mod-actions .github {
+        flex: 1 1 auto;
+        padding-inline: 9px;
+        gap: 6px;
+        font-size: 13px;
+    }
+    .mod-actions a:nth-child(3) {flex-basis:100%}
+}
+@container (max-width: 286px) {
+    .mod-actions .mod-action,.mod-actions .github {flex-basis:100%}
+}

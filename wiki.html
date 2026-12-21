@@ -4,8 +4,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <meta name="theme-color" content="#100a0c">
-        <title>Documentation — Mirror Studio</title>
-        <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+        <title>Documentation — Jorik Labs</title>
+        <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=jl">
         <link rel="stylesheet" href="./src/styles/tokens.css">
         <link rel="stylesheet" href="./src/styles/wiki/layout.css">
         <link rel="stylesheet" href="./src/styles/wiki/relics.css">
@@ -30,7 +30,9 @@
         <div class="layout">
             <aside class="sidebar glass">
                 <div class="side-head">
-                    <span class="eyebrow" id="sideLabel">KNOWLEDGE BASE</span><button id="sideToggle" class="button small" aria-expanded="false">☰</button>
+                    <span class="eyebrow" id="sideLabel">KNOWLEDGE BASE</span><button id="sideToggle" class="button small" aria-expanded="false" aria-controls="sideContent">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
                 </div>
                 <div id="sideContent">
                     <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation"></label>
@@ -44,9 +46,9 @@
             </aside>
         </div>
         <footer>
-            <span>© 2026 Mirror Studio</span>
+            <span>© 2026 Jorik Labs</span>
             <div class="footer-actions">
-                <button id="motionWiki" class="button small" aria-pressed="false">Motion: on</button><a href="index.html">Mirror Studio ↗</a>
+                <button id="motionWiki" class="button small" aria-pressed="false">Motion: on</button><a href="index.html">Jorik Labs ↗</a>
             </div>
         </footer>
         <script type="module" src="./src/wiki/main.js"></script>

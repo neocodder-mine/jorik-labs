@@ -1,4 +1,4 @@
-name: Publish Mirror Studio
+name: Publish Jorik Labs
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: mirror-studio-pages
+  group: jorik-labs-pages
   cancel-in-progress: false
 
 jobs:

@@ -48,7 +48,7 @@ async function refreshMR() {
                 if (dt && Number.isFinite(Date.parse(dt))) {
                     p.mrUpdated = dt.slice(0, 10);
                 }
-                if (safeUrl(x.icon_url) && !p.icon?.endsWith('.gif')) {
+                if (safeUrl(x.icon_url) && !/\.gif(?:[?#]|$)/i.test(p.icon)) {
                     p.icon = safeUrl(x.icon_url);
                 }
                 const links = x.link_urls || {};

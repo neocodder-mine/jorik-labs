@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 67" width="430" height="67" role="img" aria-label="Jorik Labs" fill="#f7f7f3" fill-rule="evenodd">
+  <title>Jorik Labs</title>
+  <g transform="translate(0 2)"><path transform="translate(0 0)" d="M5 0H44V42C44 57 35 65 22 65C8 65 0 57 0 43V39H14V43C14 49 17 52 22 52S30 49 30 43V13H5Z"/>
+    <path transform="translate(49 0)" d="M25 15C40 15 50 25 50 40S40 65 25 65S0 55 0 40S10 15 25 15Z M25 27C18 27 13.5 32 13.5 40S18 53 25 53S36.5 48 36.5 40S32 27 25 27Z"/>
+    <path transform="translate(105 0)" d="M0 16H13V24Q17 14 31 15V29C19 28 13.5 32 13.5 43V64H0Z"/>
+    <path transform="translate(141 0)" d="M0 -2H14V11H0Z M.25 16H13.75V64H.25Z"/>
+    <path transform="translate(163 0)" d="M0 0H13.5V35L30 16H46L27.5 36L47 64H31L18 45L13.5 50V64H0Z"/>
+    <path transform="translate(234 0)" d="M0 0H14V51H41L34 64H0Z"/>
+    <path transform="translate(281 0)" d="M1 30C2 20 11 15 23 15C36 15 44 21 44 34V64H31V59Q26 65 16 65C6 65 0 59 0 51C0 42 6 37 18 35L31 33C31 28 28 25.5 23 25.5Q16 25.5 14 31Z M31 42L20 44C15 45 13 46 13 50Q13 55 20 55C27 55 31 50 31 44Z"/>
+    <path transform="translate(333 0)" d="M0 0H13.5V21Q19 15 28 15C41 15 50 25 50 40S41 65 28 65Q18 65 13 58V64H0Z M25 27C18 27 13 32 13 40C13 48 18 53 25 53S36.5 48 36.5 40S32 27 25 27Z"/>
+    <path transform="translate(387 0)" d="M42 30L29 31Q28 25 21 25C17 25 14 26 14 29C14 36 43 31 43 49C43 60 34 65 22 65C9 65 1 60 0 49L13 48C14 53 18 55 23 55C27 55 30 54 30 51C30 43 1 49 1 30C1 20 10 15 21 15C33 15 41 20 42 30Z"/></g>
+</svg>

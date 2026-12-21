@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// Relative base keeps both pages working beneath /mirror-studio/ and custom domains.
+// Relative base keeps both pages working beneath /jorik-labs/ and custom domains.
 export default defineConfig({
     base: './',
     publicDir: 'public',

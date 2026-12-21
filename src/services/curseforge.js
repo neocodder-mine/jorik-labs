@@ -48,7 +48,7 @@ async function refreshCF() {
                 p.downloads = v.downloads;
                 p.updated = v.updated;
             }
-            if (typeof v.icon === 'string' && /^https:\/\/media\.forgecdn\.net\//.test(v.icon) && (!p.icon.endsWith('.gif') || /\.gif(?:\?|$)/i.test(v.icon))) {
+            if (typeof v.icon === 'string' && /^https:\/\/media\.forgecdn\.net\//.test(v.icon) && (!/\.gif(?:[?#]|$)/i.test(p.icon) || /\.gif(?:\?|$)/i.test(v.icon))) {
                 p.icon = v.icon;
             }
         }
