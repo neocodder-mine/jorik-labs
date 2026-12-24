@@ -166,6 +166,11 @@ export const relicArticles = [
       "factor": 0.24,
       "abilities": [
         {
+          "card": "abilities/corrupted_seeds/attunement",
+          "research": {
+            "coordinates": [[9, 22], [13, 22], [10, 26], [12, 26], [15, 19], [7, 19], [7, 26], [15, 26]],
+            "edges": [[6, 0], [5, 0], [4, 1], [1, 7], [3, 2]]
+          },
           "name": [
             "Poison Cloud",
             "Ядовитое облако"
@@ -265,6 +270,11 @@ export const relicArticles = [
       "factor": 0.24,
       "abilities": [
         {
+          "card": "abilities/soul_healer/attunement",
+          "research": {
+            "coordinates": [[7, 9], [14, 9], [11, 18], [5, 13], [16, 13], [10, 11]],
+            "edges": [[0, 3], [1, 4], [0, 5], [5, 1], [3, 2], [2, 4]]
+          },
           "name": [
             "Soul Healing",
             "Исцеление душой"
@@ -351,9 +361,10 @@ export const relicArticles = [
     "group": "relics",
     "icon": "assets/relics/ghoste_cloack.png",
     "progression": {
-      "maxRank": 10,
-      "initial": 11,
-      "factor": 0.092,
+      "maxRank": 5,
+      "initial": 10,
+      "factor": 0.24,
+      "levelContributions": 2,
       "abilities": [
         {
           "name": [
@@ -394,6 +405,11 @@ export const relicArticles = [
           ]
         },
         {
+          "card": "abilities/ghoste_cloack/ghost_breath",
+          "research": {
+            "coordinates": [[5, 9], [10, 9], [7, 15], [16, 27]],
+            "edges": [[3, 2], [2, 1], [2, 0]]
+          },
           "name": [
             "Ghost Breath",
             "Дуновение призрака"
@@ -443,6 +459,11 @@ export const relicArticles = [
           ]
         },
         {
+          "card": "abilities/ghoste_cloack/soul_mending",
+          "research": {
+            "coordinates": [[2, 19], [8, 13], [12, 22], [19, 14], [17, 20]],
+            "edges": [[2, 4], [3, 4], [1, 0], [1, 4]]
+          },
           "name": [
             "Soul Mending",
             "Починка души"
@@ -482,7 +503,7 @@ export const relicArticles = [
           "requiredLevel": 5,
           "modifiers": [
             {
-              "rank": 10,
+              "rank": 5,
               "text": [
                 "Also saves equipped armor",
                 "Защищает также надетую броню"
@@ -559,6 +580,11 @@ export const relicArticles = [
       "factor": 0.24,
       "abilities": [
         {
+          "card": "abilities/flaming_quiver/attunement",
+          "research": {
+            "coordinates": [[0, 1], [3, 6], [5, 4], [20, 21], [13, 2], [19, 8], [2, 18], [8, 24]],
+            "edges": [[0, 1], [0, 2], [2, 3], [1, 3], [6, 7], [4, 5]]
+          },
           "name": [
             "Flaming Arrows",
             "Огненные стрелы"
@@ -861,8 +887,8 @@ export const relicArticles = [
           "Способности и применение"
         ],
         "body": [
-          "<p>Right-click the top of a block to control nearby mobs in 8 blocks; left-click a mob to control one target for longer. Set valid attack targets in Relics settings. Excludes bosses, minibosses, owned creatures and mobs over 75 maximum HP. Shared cooldown 30 seconds after control ends. Rank 1: 10 s grace against caster; rank 5: wild peaceful and neutral ground-AI mobs; rank 10: Strength I.</p>",
-          "<p>ПКМ по верхней стороне блока подчиняет мобов в радиусе 8 блоков, ЛКМ по мобу — одну цель на более долгий срок. Настройте цели атак в Relics. Не действует на боссов, мини-боссов, приручённых существ и мобов с максимумом здоровья выше 75 HP. Общий откат 30 сек. после завершения контроля. Ранг 1: защита от подчинённых 10 сек.; ранг 5: дикие мирные и нейтральные мобы с наземным ИИ; ранг 10: Сила I.</p>"
+          "<p>Right-click the top of a block to control nearby mobs in 8 blocks; left-click a mob to control one target for longer. Set valid attack targets in Relics settings. Excludes bosses, minibosses, owned creatures and mobs over 75 maximum HP. Shared cooldown 30 seconds after control ends. Rank 1: 10 s grace against caster; rank 3: wild peaceful and neutral ground-AI mobs; rank 5: Strength I.</p>",
+          "<p>ПКМ по верхней стороне блока подчиняет мобов в радиусе 8 блоков, ЛКМ по мобу — одну цель на более долгий срок. Настройте цели атак в Relics. Не действует на боссов, мини-боссов, приручённых существ и мобов с максимумом здоровья выше 75 HP. Общий откат 30 сек. после завершения контроля. Ранг 1: защита от подчинённых 10 сек.; ранг 3: дикие мирные и нейтральные мобы с наземным ИИ; ранг 5: Сила I.</p>"
         ]
       },
       {
@@ -889,11 +915,16 @@ export const relicArticles = [
     "group": "relics",
     "icon": "assets/relics/compulsion_pearl.png",
     "progression": {
-      "maxRank": 10,
-      "initial": 11,
-      "factor": 0.092,
+      "maxRank": 5,
+      "initial": 10,
+      "factor": 0.24,
       "abilities": [
         {
+          "card": "abilities/compulsion_pearl/attunement",
+          "research": {
+            "coordinates": [[15, 7], [4, 19], [11, 27], [1, 27], [21, 15], [10, 14], [16, 19]],
+            "edges": [[0, 5], [5, 6], [6, 4], [5, 1], [1, 2], [2, 3]]
+          },
           "name": [
             "Kneel",
             "Падите ниц"
@@ -940,14 +971,14 @@ export const relicArticles = [
               ]
             },
             {
-              "rank": 5,
+              "rank": 3,
               "text": [
                 "Peaceful and neutral creatures",
                 "Мирные и нейтральные существа"
               ]
             },
             {
-              "rank": 10,
+              "rank": 5,
               "text": [
                 "Strength I",
                 "Сила I"
@@ -1017,6 +1048,11 @@ export const relicArticles = [
       "factor": 0.24,
       "abilities": [
         {
+          "card": "abilities/scalk_mask/attunement",
+          "research": {
+            "coordinates": [[20, 4], [20, 23], [17, 5], [17, 22], [15, 6], [15, 21], [12, 7], [12, 21], [10, 8], [10, 20], [8, 10], [8, 18], [5, 11], [5, 17], [3, 13], [3, 15]],
+            "edges": [[14, 15], [12, 13], [10, 11], [8, 9], [6, 7], [4, 5], [2, 3], [0, 1]]
+          },
           "name": [
             "Sonic Boom",
             "Звуковой удар"
@@ -1272,6 +1308,11 @@ export const relicArticles = [
       initial: 10,
       factor: 0.24,
       abilities: [{
+        "card": "abilities/protective_belt/attunement",
+        "research": {
+          "coordinates": [[7, 11], [15, 11], [15, 18], [7, 18], [11, 22], [11, 27], [0, 8], [5, 3], [17, 3], [21, 8], [21, 18], [0, 18]],
+          "edges": [[5, 11], [11, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 5], [0, 1], [1, 2], [0, 3], [3, 4], [4, 2]]
+        },
         name: ['Bulwark', 'Оплот'],
         stats: [
           { label: ['Shields', 'Количество щитов'], first: 3, best: 3, target: 8, unit: '' },

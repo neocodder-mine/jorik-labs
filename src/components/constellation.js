@@ -1,5 +1,6 @@
 import { enabled, relic } from '../wiki/state.js';
 const sprite = {};
+const abilityBackgrounds = new Map();
 let animId = 0, visibleCanvases = [], loaded = false;
 const { coordinates, edges } = relic?.research ?? {
     coordinates: [[10, 2], [10, 28], [10, 18], [2, 18], [19, 18]],
@@ -11,27 +12,42 @@ const getImg = name => new Promise((res, rej) => {
     im.onerror = rej;
     im.src = 'assets/relics/' + name + '.png';
 });
-function loadConstellation() {
-    Promise.all(['missing', 'star', 'line'].map(getImg)).then(([bg, star, line]) => {
-        Object.assign(sprite, {
-            bg, star, line
-        });
-        loaded = true;
-        startAnimation();
-    }).catch(() => {
-    });
+async function loadConstellation() {
+    if (!relic) {
+        return;
+    }
+    try {
+        const [bg, star, line] = await Promise.all(['missing', 'star', 'line'].map(getImg));
+        Object.assign(sprite, { bg, star, line });
+    } catch {
+        return;
+    }
+
+    await Promise.all(relic.abilities.map(async ({ card }) => {
+        if (card) {
+            const image = await getImg(card).catch(() => sprite.bg);
+            abilityBackgrounds.set(card, image);
+        }
+    }));
+    loaded = true;
+    startAnimation();
 }
 function paint(canvas, t) {
     if (!loaded) {
         return;
     }
+    const index = Number(canvas.closest('[data-ability-card]').dataset.abilityCard);
+    const ability = relic.abilities[index];
+    const research = ability.research ?? { coordinates, edges };
+    const background = abilityBackgrounds.get(ability.card) ?? sprite.bg;
+    const starSize = ability.research ? 24 : 42;
     let c = canvas.getContext('2d'), scale = 8;
     let frame = Math.floor(t / 100);
     c.clearRect(0, 0, 176, 248);
     c.imageSmoothingEnabled = false;
-    c.drawImage(sprite.bg, 0, 0, 176, 248);
-    for (let [a, b] of edges) {
-        let [x, y] = coordinates[a].map(v => v * scale), [xx, yy] = coordinates[b].map(v => v * scale), len = Math.hypot(xx - x, yy - y);
+    c.drawImage(background, 0, 0, 176, 248);
+    for (let [a, b] of research.edges) {
+        let [x, y] = research.coordinates[a].map(v => v * scale), [xx, yy] = research.coordinates[b].map(v => v * scale), len = Math.hypot(xx - x, yy - y);
         c.save();
         c.translate(x, y);
         c.rotate(Math.atan2(yy - y, xx - x));
@@ -42,11 +58,11 @@ function paint(canvas, t) {
             c.drawImage(sprite.line, 0, (frame % 6) * 4, 6, 4, u, -4, 12, 8);
         c.restore();
     }
-    for (let i = 0; i < coordinates.length; i++) {
-        const [x, y] = coordinates[i].map(v => v * scale);
+    for (let i = 0; i < research.coordinates.length; i++) {
+        const [x, y] = research.coordinates[i].map(v => v * scale);
         c.save();
         c.translate(x, y);
-        const size = 42 * (1 + Math.sin(t / 450 + i) * .06);
+        const size = starSize * (1 + Math.sin(t / 450 + i) * .06);
         if (enabled()) {
             c.rotate((i % 2 ? -1 : 1) * t / 1800);
         }

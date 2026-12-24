@@ -47,7 +47,7 @@ function updateRank(p) {
     let max = cap(p, state.rank), end = cap(p, p.maxRank);
     $('#rank').value = state.rank;
     $('#rankOut').textContent = `${state.rank} / ${p.maxRank}`;
-    $('#rankCap').textContent = `${L('Ability cap', 'Лимит способности')}: ${max} / ${end} · ${L('Relic cap', 'Лимит реликвии')}: ${max * p.abilities.length}`;
+    $('#rankCap').textContent = `${L('Ability cap', 'Лимит способности')}: ${max} / ${end} · ${L('Relic cap', 'Лимит реликвии')}: ${max * (p.levelContributions ?? p.abilities.length)}`;
     $('#globalFill').style.width = 100 * max / end + '%';
     p.abilities.forEach((a, i) => updateAbility(a, i, p));
 }
