@@ -48,6 +48,9 @@ async function refreshCF() {
                 p.downloads = v.downloads;
                 p.updated = v.updated;
             }
+            if (typeof v.url === 'string' && /^https:\/\/www\.curseforge\.com\/minecraft\/mc-mods\/[a-z0-9_-]+\/?$/i.test(v.url)) {
+                p.url = v.url;
+            }
             if (typeof v.icon === 'string' && /^https:\/\/media\.forgecdn\.net\//.test(v.icon) && (!/\.gif(?:[?#]|$)/i.test(p.icon) || /\.gif(?:\?|$)/i.test(v.icon))) {
                 p.icon = v.icon;
             }

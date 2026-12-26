@@ -1,4 +1,4 @@
-// Bundled fallback metadata. Services refresh this array at runtime.
+// Only this list defines the catalog. Services update existing entries by platform ID.
 export const projects = [
     {
         "id": "reliquified",
@@ -34,15 +34,20 @@ export const projects = [
             ]
         ],
         "url": "https://www.curseforge.com/minecraft/mc-mods/reliquified-goety",
+        "mrId": "406HdE7Y",
         "mrSlug": "reliquified-goety",
-        "mrDownloads": 86,
-        "mrUpdated": "2026-11-28",
+        "mrDownloads": 505,
+        "mrUpdated": "2026-12-26",
         "github": "https://github.com/neocodder-mine/reliquified-goety",
         "discord": "https://discord.gg/v9sXaDhdB2"
     },
     {
         "id": "reliquified-christmas",
         "cfId": 1877518,
+        "mrId": "rIH0GzJz",
+        "mrSlug": "reliquified-christmas",
+        "mrDownloads": 17,
+        "mrUpdated": "2026-12-24",
         "documentation": true,
         "updated": "2026-12-14",
         "icon": "assets/christmas/project-logo.gif",
@@ -63,6 +68,31 @@ export const projects = [
         ],
         "url": "https://www.curseforge.com/minecraft/mc-mods/reliquified-christmas",
         "github": "https://github.com/neocodder-mine/Reliquified-Christmas",
+        "discord": "https://discord.gg/v9sXaDhdB2",
+        "discordStudio": true
+    },
+    {
+        "id": "relics-frame-fix",
+        "documentation": true,
+        "name": "Relics: Frame Fix",
+        "status": "released",
+        "category": ["Client · Compatibility", "Клиент · Совместимость"],
+        "version": "1.21.1 · NeoForge",
+        "color": "#b292ff",
+        "icon": "assets/icons/relics-frame-fix.svg",
+        "initials": "RF",
+        "desc": [
+            "Keeps animated tooltip frames in Relics and its add-ons at the correct size when GeckoLib is installed.",
+            "Исправляет размер анимированных рамок подсказок в Relics и его аддонах при установленном GeckoLib."
+        ],
+        "features": [
+            ["Automatically detects new tooltip frames", "Supports Astral Satchel", "No per-item setup required"],
+            ["Автоматически распознаёт новые рамки подсказок", "Поддерживает Astral Satchel", "Не требует настройки отдельных предметов"]
+        ],
+        "mrId": "ANcvRvcn",
+        "mrSlug": "relics-frame-fix",
+        "mrDownloads": 76,
+        "mrUpdated": "2026-12-26",
         "discord": "https://discord.gg/v9sXaDhdB2",
         "discordStudio": true
     },

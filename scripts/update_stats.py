@@ -36,6 +36,9 @@ def create_snapshot(data):
             "downloads": int(mod["downloadCount"]),
             "updated": mod["dateModified"][:10],
         }
+        website = (mod.get("links") or {}).get("websiteUrl")
+        if website and website.startswith("https://www.curseforge.com/minecraft/mc-mods/"):
+            entry["url"] = website
         # Preserve the original animated Reliquified Goety icon.
         logo = (mod.get("logo") or {}).get("url")
         if logo and logo.startswith("https://media.forgecdn.net/") and mod["id"] != 1807801:

@@ -1,3 +1,13 @@
+export function safeUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:' ? url.href : '';
+    }
+    catch {
+        return '';
+    }
+}
+
 export function downloadOptions(project) {
     const links = [];
     if (project.cfId && project.url) {

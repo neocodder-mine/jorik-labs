@@ -9,13 +9,5 @@ const number = n => new Intl.NumberFormat(store.language === 'ru' ? 'ru-RU' : 'e
 const dateLabel = d => !d ? '—' : new Intl.DateTimeFormat(store.language === 'ru' ? 'ru-RU' : 'en-GB', {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
 }).format(new Date(d));
-const safeUrl = v => {
-    try {
-        const u = new URL(v);
-        return u.protocol === 'https:' ? u.href : '';
-    }
-    catch {
-        return '';
-    }
-};
-export { t, loc, esc, number, dateLabel, safeUrl };
+export { safeUrl } from '../domain/project-links.js';
+export { t, loc, esc, number, dateLabel };

@@ -2,6 +2,7 @@ import { relicArticles } from './wiki/reliquified-goety.js';
 import { christmasArticles } from './wiki/reliquified-christmas.js';
 import { backpackArticles } from './wiki/backpack.js';
 import { cinematicArticles } from './wiki/cinematic.js';
+import { frameFixArticles } from './wiki/relics-frame-fix.js';
 
 export const wikiData = {
   mods: [
@@ -32,6 +33,17 @@ export const wikiData = {
     ]
   },
   {
+    "id": "relics-frame-fix",
+    "name": "Relics: Frame Fix",
+    "icon": "assets/icons/relics-frame-fix.svg",
+    "initial": "RF",
+    "version": "1.21.1 · NeoForge",
+    "desc": [
+      "Installation and compatibility with Relics and GeckoLib.",
+      "Установка и совместимость с Relics и GeckoLib."
+    ]
+  },
+  {
     "id": "backpacks",
     "name": "A Just a Backpack",
     "repo": "just-a-backpack",
@@ -56,5 +68,5 @@ export const wikiData = {
     ]
   }
 ],
-  articles: [...relicArticles, ...christmasArticles, ...backpackArticles, ...cinematicArticles]
+  articles: [...relicArticles, ...christmasArticles, ...frameFixArticles, ...backpackArticles, ...cinematicArticles]
 };

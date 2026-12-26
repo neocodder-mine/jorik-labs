@@ -54,6 +54,7 @@ jorik-labs/
 ### Content changes
 
 - Project records: `src/data/projects.js`; initial team: `src/data/team.js`.
+- Add projects manually. Set the exact case-sensitive Modrinth `mrId` and a fallback `mrSlug` for each linked mod. The sync ignores unlisted IDs, even if names or slugs match. For CurseForge, keep `cfId`, `scripts/update_stats.py` and `public/stats.json` in sync. Add the wiki entry and guide before enabling `documentation`.
 - Individual mod articles: `src/data/wiki/`. Article translations are kept together as `[English, Russian]` pairs.
 - Home UI strings: `src/locales/en.js` and `src/locales/ru.js`.
 - Brand colors: `src/styles/tokens.css`; the shared header lives in `src/components/header.js` and `src/styles/header.css`.
