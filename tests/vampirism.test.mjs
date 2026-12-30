@@ -19,6 +19,18 @@ test('Vampirism has a development badge, documentation and source without releas
     assert.ok(existsSync('public/' + project.icon));
 });
 
+test('all eleven quality rolls affect each starting stat, including shorter cooldowns', () => {
+    for (const { progression: p } of articles) {
+        const end = cap(p, p.maxRank);
+        for (const stat of p.abilities[0].stats) {
+            const values = Array.from({ length: 11 }, (_, q) => statValue(stat, 0, q, end));
+            assert.equal(new Set(values).size, 11);
+            assert.equal(values[0], stat.first);
+            assert.equal(values[10], stat.best);
+        }
+    }
+});
+
 test('Vampirism has complete research, progression and loot for both factions', () => {
     const targets = {crimson_signet: [5, 8], vesper_brooch: [8, 18], dawn_sight: [6, 9], garlic_censer: [7, 10, 16]};
     assert.deepEqual(articles.map(a => a.id).sort(), Object.keys(targets).sort());
@@ -36,6 +48,8 @@ test('Vampirism has complete research, progression and loot for both factions', 
         assert.ok(coordinates.every(([x,y]) => x >= 0 && x < 22 && y >= 0 && y < 31));
         assert.deepEqual(new Set(edges.flat()), new Set(coordinates.keys()));
         for (const lang of [0, 1]) {
+            assert.ok(p.qualityHint[lang]);
+            assert.match(article.sections[0].body[lang], /20%.*250/);
             assert.equal(article.sections[0].body[lang].match(/vampirism:chests\//g).length, 2);
             assert.deepEqual([...ability.description[lang].matchAll(/\{(\d+)\}/g)].map(m => Number(m[1])), [...ability.stats.keys()]);
         }

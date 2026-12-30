@@ -404,6 +404,13 @@
     text-shadow: 0 0 7px #f3b56955;
 }
 
+.quality-hint {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: -6px 0 18px;
+}
+
 .quality-output {
     font: 11px ui-monospace,monospace;
     color: #b6a6ac;

@@ -27,7 +27,11 @@ function updateAbility(a, i, p) {
     quality.value = s.quality;
     let stars = $(`[data-stars="${i}"]`);
     stars.innerHTML = Array.from({ length: 5 }, (_, j) => `<span class="quality-star"><span style="width:${Math.max(0, Math.min(100, (s.quality - j * 2) * 50))}%">★</span>★</span>`).join('');
-    $(`[data-quality-text="${i}"]`).textContent = `${s.quality / 2} / 5 ${L('stars', 'звёзд')}`;
+    const starCount = `${L(s.quality / 2, String(s.quality / 2).replace('.', ','))} / 5`;
+    quality.setAttribute('aria-valuetext', `${s.quality} / 10 · ${starCount} ★`);
+    $(`[data-quality-text="${i}"]`).textContent = p.qualityHint
+        ? `${L('Quality', 'Качество')} ${s.quality}/10`
+        : `${starCount} ${L('stars', 'звёзд')}`;
     let desc = loc(a.modes ? a.modes[s.mode].description : a.description);
     $(`[data-description="${i}"]`).innerHTML = esc(desc).replace(/\{(\d+)\}/g, (_, n) => `<strong class="inline-value">${esc(vals[+n])}</strong>`);
     $(`[data-stats="${i}"]`).innerHTML = a.stats.map((st, j) => `<span class="param-chip"><small>${esc(loc(st.label))}</small><b>${esc(vals[j])}</b></span>`).join('');

@@ -1,4 +1,4 @@
-const stat = (label, first, best, target, unit) => ({ label, first, best, target, unit });
+const stat = (label, first, best, target, unit) => ({ label, first, best, target, unit, decimals: 1 });
 
 function relic({ id, title, slot, summary, accent, loot, tables, ability }) {
     const chests = tables.map(name => '<code>vampirism:chests/' + name + '</code>').join('<br>');
@@ -11,11 +11,17 @@ function relic({ id, title, slot, summary, accent, loot, tables, ability }) {
         sections: [{
             title: ['Where to find', 'Где найти'],
             body: [
-                '<p>This relic has a weight of 250 in each chest table below. Relics controls the chance of a drop.</p>' + chests,
-                '<p>Вес реликвии в каждой из этих таблиц равен 250. Шанс появления определяют настройки Relics.</p>' + chests
+                '<p>By default, each eligible chest has a 20% chance to roll for a relic. Relics then picks one of the eligible items by weight. This relic has a weight of 250 in each table below.</p>' + chests,
+                '<p>По умолчанию в каждом подходящем сундуке с шансом 20% появляется одна реликвия. Какую именно вы получите, зависит от веса всех подходящих предметов. Вес этой реликвии в каждой из таблиц ниже равен 250.</p>' + chests
             ]
         }],
-        progression: { maxRank: 5, initial: 10, factor: 0.24, abilities: [ability] }
+        progression: {
+            maxRank: 5, initial: 10, factor: 0.24, abilities: [ability],
+            qualityHint: [
+                'Each step adds half a star. The slider previews the same quality for all stats. In game, each stat rolls separately.',
+                'Один шаг равен половине звезды. Ползунок задаёт одинаковое качество для всех характеристик. В игре качество каждой характеристики определяется отдельно.'
+            ]
+        }
     };
 }
 
