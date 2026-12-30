@@ -102,7 +102,7 @@ export const projects = [
         "category": ["Client · Compatibility", "Клиент · Совместимость"],
         "version": "1.21.1 · NeoForge",
         "color": "#b292ff",
-        "icon": "assets/icons/relics-frame-fix.svg",
+        "icon": "assets/icons/relics-frame-fix.gif",
         "initials": "RF",
         "desc": [
             "Keeps animated tooltip frames in Relics and its add-ons at the correct size when GeckoLib is installed.",
@@ -112,9 +112,13 @@ export const projects = [
             ["Automatically detects new tooltip frames", "Supports Astral Satchel", "No per-item setup required"],
             ["Автоматически распознаёт новые рамки подсказок", "Поддерживает Astral Satchel", "Не требует настройки отдельных предметов"]
         ],
+        "url": "https://www.curseforge.com/minecraft/mc-mods/relics-frame-fix",
+        "cfId": 1905747,
+        "downloads": 5,
+        "updated": "2026-12-26",
         "mrId": "ANcvRvcn",
         "mrSlug": "relics-frame-fix",
-        "mrDownloads": 76,
+        "mrDownloads": 129,
         "mrUpdated": "2026-12-26",
         "discord": "https://discord.gg/v9sXaDhdB2",
         "discordStudio": true

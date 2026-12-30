@@ -1,3 +1,4 @@
+import { projects } from './projects.js';
 import { relicArticles } from './wiki/reliquified-goety.js';
 import { christmasArticles } from './wiki/reliquified-christmas.js';
 import { vampirismArticles } from './wiki/reliquified-vampirism.js';
@@ -49,7 +50,7 @@ export const wikiData = {
   {
     "id": "relics-frame-fix",
     "name": "Relics: Frame Fix",
-    "icon": "assets/icons/relics-frame-fix.svg",
+    "icon": projects.find(p => p.id === 'relics-frame-fix').icon,
     "initial": "RF",
     "version": "1.21.1 · NeoForge",
     "desc": [
