@@ -1,3 +1,4 @@
+import { projectStatus } from '../components/project-status.js';
 import { projects } from '../data/projects.js';
 import { lastUpdate, popularity, topProject, total } from '../domain/project-metrics.js';
 import { art, projectActions, projectLinks, statsMarkup } from '../components/project-card.js';
@@ -37,7 +38,7 @@ function render() {
                 <h3><button data-project="${esc(p.id)}" aria-haspopup="dialog" aria-label="${esc(loc(p.name))} · ${t('details')}">
                     ${esc(loc(p.name))}<span aria-hidden="true">›</span>
                 </button></h3>
-                <small>${esc(p.version)}</small>
+                <small>${esc(p.version)} ${projectStatus(p.id)}</small>
             </div>
             <p>${esc(loc(p.desc))}</p>
             ${projectActions(p)}

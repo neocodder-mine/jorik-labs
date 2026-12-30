@@ -72,6 +72,29 @@ export const projects = [
         "discordStudio": true
     },
     {
+        "id": "reliquified-vampirism",
+        "name": "Reliquified Vampirism",
+        "status": "in-progress",
+        "documentation": true,
+        "icon": "assets/relics/vampirism.gif",
+        "initials": "RV",
+        "category": ["Magic · Add-on", "Магия · Аддон"],
+        "version": "1.21.1 · NeoForge",
+        "color": "#ee627d",
+        "kind": "relic",
+        "desc": [
+            "Four relics for Vampirism. Heal as you feed, vanish after flight or hunt vampires with crossbow bolts and garlic smoke.",
+            "Четыре реликвии для Vampirism. Лечитесь при укусе, исчезайте после полёта или охотьтесь на вампиров с арбалетом и чесночным дымом."
+        ],
+        "features": [
+            ["Two relics for each faction", "New effects at ranks I, III and V", "Loot in vampire structures and hunter outposts"],
+            ["По две реликвии для каждой фракции", "Новые эффекты на I, III и V рангах", "Добыча в постройках вампиров и на аванпостах охотников"]
+        ],
+        "github": "https://github.com/neocodder-mine/Reliquified-Vampirism",
+        "discord": "https://discord.gg/v9sXaDhdB2",
+        "discordStudio": true
+    },
+    {
         "id": "relics-frame-fix",
         "documentation": true,
         "name": "Relics: Frame Fix",

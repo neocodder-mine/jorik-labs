@@ -21,7 +21,7 @@ export const en = {
     "details": "Details",
     "catalogEyebrow": "The workshop",
     "catalogTitle": "Our mods",
-    "catalogDesc": "Discover our released mods.",
+    "catalogDesc": "Explore released mods and projects in development.",
     "search": "Search projects",
     "all": "All projects",
     "aboutEyebrow": "Inside Jorik Labs",

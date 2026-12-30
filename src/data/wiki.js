@@ -1,5 +1,6 @@
 import { relicArticles } from './wiki/reliquified-goety.js';
 import { christmasArticles } from './wiki/reliquified-christmas.js';
+import { vampirismArticles } from './wiki/reliquified-vampirism.js';
 import { backpackArticles } from './wiki/backpack.js';
 import { cinematicArticles } from './wiki/cinematic.js';
 import { frameFixArticles } from './wiki/relics-frame-fix.js';
@@ -30,6 +31,19 @@ export const wikiData = {
     "desc": [
       "Eight festive relics, their abilities and where to find them.",
       "Восемь праздничных реликвий, их способности и места добычи."
+    ]
+  },
+  {
+    "id": "reliquified-vampirism",
+    "name": "Reliquified Vampirism",
+    "repo": "Reliquified-Vampirism",
+    "kind": "relic",
+    "icon": "assets/relics/vampirism.gif",
+    "initial": "RV",
+    "version": "1.21.1 · NeoForge",
+    "desc": [
+      "Choose your faction in Vampirism, equip a relic in its Curios slot and research its ability in Relics. Each faction has two relics.",
+      "Выберите фракцию в Vampirism, наденьте реликвию в подходящий слот Curios и изучите её способность в Relics. У каждой фракции две реликвии."
     ]
   },
   {
@@ -68,5 +82,5 @@ export const wikiData = {
     ]
   }
 ],
-  articles: [...relicArticles, ...christmasArticles, ...frameFixArticles, ...backpackArticles, ...cinematicArticles]
+  articles: [...relicArticles, ...christmasArticles, ...vampirismArticles, ...frameFixArticles, ...backpackArticles, ...cinematicArticles]
 };

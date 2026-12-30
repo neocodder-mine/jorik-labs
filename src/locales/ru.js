@@ -21,7 +21,7 @@ export const ru = {
     "details": "Подробнее",
     "catalogEyebrow": "Мастерская",
     "catalogTitle": "Наши моды",
-    "catalogDesc": "Наши опубликованные моды.",
+    "catalogDesc": "Выпущенные моды и проекты в разработке.",
     "search": "Поиск проектов",
     "all": "Все проекты",
     "aboutEyebrow": "О Jorik Labs",

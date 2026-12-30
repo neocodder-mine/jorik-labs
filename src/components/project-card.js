@@ -27,7 +27,7 @@ function projectActions(p) {
 }
 
 function projectLinks(p, extra = '') {
-    const links = [[p.github, 'GitHub'], [p.discord, p.discordStudio ? t('studioDiscord') : 'Discord']]
+    const links = [[p.status !== 'in-progress' && p.github, 'GitHub'], [p.discord, p.discordStudio ? t('studioDiscord') : 'Discord']]
         .filter(([url]) => url)
         .map(([url, label]) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('');
     return links || extra ? `<div class="mod-extras">${links}${extra}</div>` : '';
