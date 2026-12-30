@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
-MOD_IDS = (1807801, 1877518, 1905747, 1830195, 1822568)
+MOD_IDS = (1807801, 1877518, 1919528, 1905747, 1830195, 1822568)
 ENDPOINT = "https://api.curseforge.com/v1/mods"
 
 
@@ -39,9 +39,9 @@ def create_snapshot(data):
         website = (mod.get("links") or {}).get("websiteUrl")
         if website and website.startswith("https://www.curseforge.com/minecraft/mc-mods/"):
             entry["url"] = website
-        # Keep the bundled animated icons for Goety and Frame Fix.
+        # Keep the animated icons for Goety, Vampirism and Frame Fix.
         logo = (mod.get("logo") or {}).get("url")
-        if logo and logo.startswith("https://media.forgecdn.net/") and mod["id"] not in (1807801, 1905747):
+        if logo and logo.startswith("https://media.forgecdn.net/") and mod["id"] not in (1807801, 1919528, 1905747):
             entry["icon"] = logo
         mods[str(mod["id"])] = entry
 

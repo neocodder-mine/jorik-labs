@@ -11,9 +11,13 @@ const id = 'reliquified-vampirism';
 const project = projects.find(p => p.id === id);
 const articles = wikiData.articles.filter(a => a.mod === id);
 
-test('Vampirism has a development badge, documentation and source without release links', () => {
-    assert.match(projectStatus(id), /IN PROGRESS/);
-    assert.deepEqual(downloadOptions(project), []);
+test('Vampirism is released with CurseForge downloads, documentation and source', () => {
+    assert.equal(project.status, 'released');
+    assert.equal(projectStatus(id), '');
+    assert.equal(project.cfId, 1919528);
+    assert.deepEqual(downloadOptions(project), [
+        { platform: 'CurseForge', url: 'https://www.curseforge.com/minecraft/mc-mods/reliquified-vampirism/files/all' }
+    ]);
     assert.ok(project.documentation);
     assert.equal(project.github, 'https://github.com/neocodder-mine/' + wikiData.mods.find(m => m.id === id).repo);
     assert.ok(existsSync('public/' + project.icon));

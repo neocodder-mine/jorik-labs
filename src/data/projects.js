@@ -74,7 +74,10 @@ export const projects = [
     {
         "id": "reliquified-vampirism",
         "name": "Reliquified Vampirism",
-        "status": "in-progress",
+        "status": "released",
+        "cfId": 1919528,
+        "downloads": 1,
+        "updated": "2026-12-30",
         "documentation": true,
         "icon": "assets/relics/vampirism.gif",
         "initials": "RV",
@@ -90,6 +93,7 @@ export const projects = [
             ["Two relics for each faction", "New effects at ranks I, III and V", "Loot in vampire structures and hunter outposts"],
             ["По две реликвии для каждой фракции", "Новые эффекты на I, III и V рангах", "Добыча в постройках вампиров и на аванпостах охотников"]
         ],
+        "url": "https://www.curseforge.com/minecraft/mc-mods/reliquified-vampirism",
         "github": "https://github.com/neocodder-mine/Reliquified-Vampirism",
         "discord": "https://discord.gg/v9sXaDhdB2",
         "discordStudio": true
