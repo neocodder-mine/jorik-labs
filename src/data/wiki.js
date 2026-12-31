@@ -15,10 +15,10 @@ export const wikiData = {
     "kind": "relic",
     "icon": "https://cdn.modrinth.com/data/406HdE7Y/5f06a072d9cd00b90a8e5ed46bab364dfcc5a6ca.gif",
     "initial": "RG",
-    "version": "1.21.1 · NeoForge",
+    "version": "0.7 · 1.21.1 · NeoForge",
     "desc": [
-      "Relics, abilities and loot locations.",
-      "Реликвии, способности и места добычи."
+      "Eleven relics, their abilities, rank bonuses and loot locations.",
+      "11 реликвий, их способности, бонусы рангов и места добычи."
     ]
   },
   {

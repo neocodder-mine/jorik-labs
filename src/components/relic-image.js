@@ -1,6 +1,6 @@
 import { enabled } from '../wiki/state.js';
 import { esc, loc } from '../wiki/format.js';
-const animNames = new Set(['boots_of_swiftness', 'corrupted_seeds', 'soul_healer', 'ghoste_cloack', 'flaming_quiver', 'absorption_ring', 'compulsion_pearl', 'underwater_whip', 'protective_belt',
+const animNames = new Set(['boots_of_swiftness', 'corrupted_seeds', 'soul_healer', 'ghoste_cloack', 'flaming_quiver', 'absorption_ring', 'compulsion_pearl', 'scalk_mask', 'underwater_whip', 'protective_belt',
     'crimson_signet', 'vesper_brooch', 'dawn_sight', 'garlic_censer']);
 const gifFor = src => {
     const name = String(src || '').match(/^assets\/relics\/([^/]+)\.png$/)?.[1];

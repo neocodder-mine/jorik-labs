@@ -23,14 +23,14 @@ export const projects = [
         ],
         "features": [
             [
-                "Eleven relics documented in the wiki",
+                "11 relics and 15 abilities",
                 "Soul-powered healing and equipment repair",
-                "Relics progression and abilities"
+                "Rank bonuses and relic quality"
             ],
             [
-                "Одиннадцать реликвий в wiki",
+                "11 реликвий и 15 способностей",
                 "Лечение и ремонт с помощью душ",
-                "Прогрессия и способности Relics"
+                "Бонусы рангов и качество реликвий"
             ]
         ],
         "url": "https://www.curseforge.com/minecraft/mc-mods/reliquified-goety",

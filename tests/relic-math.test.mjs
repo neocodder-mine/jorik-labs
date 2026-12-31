@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { cap, statValue } from '../src/domain/relic-math.ts';
 import { relicArticles } from '../src/data/wiki/reliquified-goety.js';
@@ -8,13 +9,34 @@ const relics = relicArticles.filter(article => article.progression);
 
 test('eleven Goety relics have documented progression', () => {
     assert.equal(relics.length, 11);
+    for (const { id, loot, progression } of relics) {
+        assert.ok(loot?.[0] && loot[1], id);
+        const ranks = new Set(progression.abilities.flatMap(a => a.modifiers.map(m => m.rank)));
+        assert.deepEqual(ranks, new Set([1, 3, 5]), id);
+    }
+});
+
+test('Goety ability cards have valid constellations on the 22 by 31 grid', () => {
+    const abilities = relics.flatMap(article => article.progression.abilities);
+    assert.equal(new Set(abilities.map(a => a.card)).size, 15);
+    for (const { card, research: { coordinates, edges } } of abilities) {
+        assert.ok(existsSync(new URL(`../public/assets/relics/${card}.png`, import.meta.url)), card);
+        assert.ok(coordinates.length && edges.length, card);
+        for (const [x, y] of coordinates) {
+            assert.ok(x >= 0 && x < 22 && y >= 0 && y < 31, card);
+        }
+        for (const [a, b] of edges) {
+            assert.ok(a !== b && coordinates[a] && coordinates[b], card);
+        }
+    }
 });
 
 test('the Underwater Whip cooldown is rounded to a game tick', () => {
     const whip = relics.find(article => article.id === 'underwater_whip');
     const cooldown = whip.progression.abilities[0].stats[2];
-    assert.equal(statValue(cooldown, 0, 10, 35), 1.5);
-    assert.equal(statValue(cooldown, 10, 10, 35), 1.35);
+    assert.equal(statValue(cooldown, 0, 0, 35), 1.5);
+    assert.equal(statValue(cooldown, 0, 10, 35), 1.4);
+    assert.equal(statValue(cooldown, 10, 10, 35), 1.3);
     assert.equal(statValue(cooldown, 35, 10, 35), 1);
 });
 

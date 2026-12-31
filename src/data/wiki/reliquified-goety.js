@@ -45,11 +45,17 @@ export const relicArticles = [
     "group": "relics",
     "icon": "assets/relics/boots_of_swiftness.png",
     "progression": {
+      "levelContributions": 1,
       "maxRank": 5,
       "initial": 10,
       "factor": 0.24,
       "abilities": [
         {
+          "card": "abilities/boots_of_swiftness/attunement",
+          "research": {
+            "coordinates": [[3, 21], [8, 18], [10, 10], [16, 11], [14, 17], [12, 21], [5, 23], [16, 23], [20, 19]],
+            "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [5, 7], [7, 8]]
+          },
           "name": [
             "Speed",
             "Скорость"
@@ -67,7 +73,22 @@ export const relicArticles = [
             }
           ],
           "requiredLevel": 0,
-          "modifiers": [],
+          "modifiers": [
+            {
+              "rank": 1,
+              "text": [
+                "Soul sand and honey blocks no longer slow the wearer while walking or running.",
+                "Песок душ и блоки мёда больше не замедляют владельца при ходьбе и беге."
+              ]
+            },
+            {
+              "rank": 3,
+              "text": [
+                "Sprint for 5 seconds to gain a 25% chance to dodge the next attack. A successful dodge starts a 15-second cooldown.",
+                "После 5 сек. непрерывного бега с вероятностью 25% уклоняетесь от следующей атаки. После успешного уклонения перезарядка длится 15 сек."
+              ]
+            }
+          ],
           "description": [
             "Increases movement speed by {0}.",
             "Увеличивает скорость передвижения на {0}."
@@ -78,9 +99,14 @@ export const relicArticles = [
           ]
         },
         {
+          "card": "abilities/boots_of_swiftness/slow_falling",
+          "research": {
+            "coordinates": [[5, 26], [8, 20], [13, 19], [11, 22], [6, 14], [10, 9], [14, 10], [17, 5]],
+            "edges": [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 4], [6, 7]]
+          },
           "name": [
             "Sky Walking",
-            "Хождение по воздуху"
+            "Хождение по небесам"
           ],
           "stats": [
             {
@@ -95,10 +121,18 @@ export const relicArticles = [
             }
           ],
           "requiredLevel": 5,
-          "modifiers": [],
+          "modifiers": [
+            {
+              "rank": 5,
+              "text": [
+                "Jump while walking on air to gain height. Each jump costs 3 seconds of remaining air time and has a 5-second cooldown.",
+                "Прыжок во время хождения по воздуху расходует 3 сек. оставшегося времени. Между прыжками должно пройти 5 сек."
+              ]
+            }
+          ],
           "description": [
             "Step off a block to walk on air for up to {0}. Sneak to descend. When time expires, slow falling begins. Cooldown: 5 seconds; land before starting again.",
-            "Сойдите с блока, чтобы ходить по воздуху до {0}. Shift позволяет опуститься. После окончания времени начинается медленное падение. Перезарядка 5 сек.; для повторного применения нужна опора."
+            "Сойдите с блока, чтобы ходить по воздуху до {0}. Shift позволяет опуститься. После окончания времени начинается медленное падение. Перезарядка длится 5 секунд. Для повторного применения нужна опора."
           ],
           "experience": null
         }
@@ -190,10 +224,24 @@ export const relicArticles = [
           "requiredLevel": 0,
           "modifiers": [
             {
+              "rank": 1,
+              "text": [
+                "The cloud inflicts Slowness I. The effect lasts for 2 more seconds after leaving the cloud.",
+                "Облако накладывает Замедление I. После выхода из облака эффект сохраняется ещё 2 сек."
+              ]
+            },
+            {
+              "rank": 3,
+              "text": [
+                "When a poisoned target dies in the original cloud, a new poison cloud forms for 5 seconds in a 2-block radius. Up to 3 extra clouds can form per throw. They cannot spread further.",
+                "Смерть отравленной цели внутри основного облака создаёт ядовитое облако радиусом 2 блока на 5 сек. До 3 дополнительных облаков за бросок. Они не распространяют заражение дальше."
+              ]
+            },
+            {
               "rank": 5,
               "text": [
-                "Immunity to your own cloud",
-                "Иммунитет к собственному облаку"
+                "The cloud does not poison the thrower.",
+                "Облако не отравляет бросившего мешочек игрока."
               ]
             }
           ],
@@ -237,8 +285,8 @@ export const relicArticles = [
           "Способности и применение"
         ],
         "body": [
-          "<p>Automatically restores health when at half health or lower. A successful heal consumes 100 souls and starts a 40-second cooldown.</p>",
-          "<p>Автоматически лечит при половине здоровья или ниже. Успешное лечение расходует 100 душ, откат 40 сек.</p>"
+          "<p>At half health or less, Soul Healer automatically heals its wearer. A full activation costs 100 souls. Rank 5 allows partial healing with 25–99 souls. The cooldown is 40 seconds.</p>",
+          "<p>При половине здоровья и ниже амулет автоматически лечит носителя за 100 душ. На V ранге при запасе от 25 до 99 душ доступно частичное исцеление. Перезарядка длится 40 секунд.</p>"
         ]
       },
       {
@@ -292,10 +340,32 @@ export const relicArticles = [
             }
           ],
           "requiredLevel": 0,
-          "modifiers": [],
+          "modifiers": [
+            {
+              "rank": 1,
+              "text": [
+                "Healing removes one random active effect from the wearer among Poison, Wither, Weakness and Slowness.",
+                "После исцеления снимает один случайный эффект из действующих на владельца — отравление, иссушение, слабость или замедление."
+              ]
+            },
+            {
+              "rank": 3,
+              "text": [
+                "Excess healing grants up to 4 absorption points for 15 seconds.",
+                "Избыточное исцеление даёт до 4 ед. поглощения на 15 сек."
+              ]
+            },
+            {
+              "rank": 5,
+              "text": [
+                "With 25 to 99 souls, spends all remaining souls to heal in proportion to the amount spent. The cooldown stays the same.",
+                "При запасе от 25 до 99 душ расходует их все и лечит пропорционально расходу. Перезарядка остаётся прежней."
+              ]
+            }
+          ],
           "description": [
-            "When health falls to half or below, restore {0}. A successful activation consumes 100 souls and starts a 40-second cooldown.",
-            "При половине здоровья или меньше восстанавливает {0}. Успешное срабатывание расходует 100 душ и запускает перезарядку на 40 сек."
+            "At half health or less, restore {0} to yourself. A full heal costs 100 souls. The cooldown is 40 seconds. At rank 5, you can also spend 25–99 souls for a smaller heal.",
+            "Если осталось не больше половины здоровья, вы восстанавливаете {0}. Полное срабатывание стоит 100 душ. Перезарядка длится 40 секунд. На V ранге запас от 25 до 99 душ даёт частичное исцеление."
           ],
           "experience": [
             "+16 relic XP for successful healing.",
@@ -367,6 +437,11 @@ export const relicArticles = [
       "levelContributions": 2,
       "abilities": [
         {
+          "card": "abilities/ghoste_cloack/attunement",
+          "research": {
+            "coordinates": [[11, 4], [19, 9], [18, 19], [11, 28], [4, 20], [3, 9], [8, 15], [14, 15]],
+            "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [5, 6], [6, 7], [7, 1]]
+          },
           "name": [
             "Spectral Protection",
             "Призрачная защита"
@@ -394,7 +469,15 @@ export const relicArticles = [
             }
           ],
           "requiredLevel": 0,
-          "modifiers": [],
+          "modifiers": [
+            {
+              "rank": 1,
+              "text": [
+                "Converts half the damage prevented by Spectral Protection into souls. Grants 1 to 10 souls per activation.",
+                "При срабатывании защиты половина предотвращённого урона превращается в души. От 1 до 10 душ за срабатывание."
+              ]
+            }
+          ],
           "description": [
             "Reduces incoming damage by {0} every {1} qualifying hits. Only entity-attributed damage that does not bypass invulnerability counts.",
             "Уменьшает урон на {0} за каждые {1} подходящих попаданий. Учитывается только урон от сущностей, не обходящий неуязвимость."
@@ -427,7 +510,15 @@ export const relicArticles = [
             }
           ],
           "requiredLevel": 5,
-          "modifiers": [],
+          "modifiers": [
+            {
+              "rank": 3,
+              "text": [
+                "Entering ghost form inflicts Slowness II and Weakness I on hostile mobs within 5 blocks for 5 seconds. Spares the wearer's servants.",
+                "При переходе в призрачную форму накладывает Замедление II и Слабость I на враждебных существ в радиусе 5 блоков на 5 сек. Не затрагивает слуг владельца."
+              ]
+            }
+          ],
           "description": [
             "When damage drops health from above three hearts to three hearts or fewer, enter ghost form for {0}. Pass through blocks and creatures, avoid suffocation, and rise up to 25 blocks by jumping. Cooldown: 30 seconds after ghost form ends.",
             "Когда урон снижает здоровье с более чем трёх сердец до трёх или ниже, носитель становится призраком на {0}. Можно проходить через блоки и существ, не получая урон внутри блоков; прыжок поднимает до 25 блоков. Откат 30 сек. после выхода из формы."
@@ -505,8 +596,8 @@ export const relicArticles = [
             {
               "rank": 5,
               "text": [
-                "Also saves equipped armor",
-                "Защищает также надетую броню"
+                "Soul Mending also prevents equipped armor from breaking.",
+                "Починка души также предотвращает поломку надетой брони."
               ]
             }
           ],
@@ -616,15 +707,22 @@ export const relicArticles = [
             {
               "rank": 1,
               "text": [
-                "Crossbow support",
-                "Поддержка арбалета"
+                "Also ignites crossbow arrows. Bows and crossbows share the same supply of flaming shots.",
+                "Колчан также поджигает стрелы из арбалета. Запас огня общий для обоих видов оружия."
+              ]
+            },
+            {
+              "rank": 3,
+              "text": [
+                "Flaming arrows deal 2 extra magic damage to targets already on fire. Follow-up arrows cannot trigger this effect.",
+                "Огненная стрела наносит 2 ед. дополнительного магического урона уже горящей цели. Дополнительная стрела двойного выстрела не вызывает этот эффект."
               ]
             },
             {
               "rank": 5,
               "text": [
-                "Follow-up arrow after 11 ticks",
-                "Дополнительная стрела через 11 тиков"
+                "A regular arrow follows the first 11 ticks after a flaming shot. It consumes no extra ammunition and cannot be picked up.",
+                "Через 11 тиков после огненного выстрела вслед за первой стрелой летит обычная. Она не расходует боеприпасы и не подбирается."
               ]
             }
           ],
@@ -669,7 +767,7 @@ export const relicArticles = [
         ],
         "body": [
           "<p>Absorption may double souls earned from kills. If gamerule relicgoetyRingPvp is enabled, weapon/tool hits against players can steal souls or heal the wearer if the target has none. Rank 5 guarantees an effect every fifth damaging weapon/tool hit within the PvP mechanic (up to 15 souls or 1 HP; stronger random effect wins). Torment fills one shared charge from bonus souls or restored health. At full charge an empty-hand strike damages and knocks back. Its rank-5 modifier allows sneak + right-click top of block underfoot with empty hand for a shockwave (3 damage, visible targets within 5 blocks). Torment can be disabled while charge accumulates.</p>",
-          "<p>Поглощение может удвоить души за убийство. При включённом gamerule relicgoetyRingPvp удары оружием/инструментом по игрокам могут красть души либо лечить носителя, если у цели их нет. Ранг 5 гарантирует эффект каждого пятого подходящего удара в PvP (до 15 душ или 1 HP; более сильный случайный эффект имеет приоритет). Мучение копит единый заряд из бонусных душ и восстановленного здоровья. При полном заряде удар пустой рукой наносит урон и отбрасывает. Модификатор 5-го ранга: Shift + ПКМ пустой рукой по верхней стороне блока под ногами выпускает волну (3 урона, видимые цели в 5 блоках). Мучение можно отключить, сохранив накопление.</p>"
+          "<p>Поглощение может удвоить души за убийство. При включённом gamerule relicgoetyRingPvp удары оружием/инструментом по игрокам могут красть души либо лечить носителя, если у цели их нет. Ранг 5 гарантирует эффект каждого пятого подходящего удара в PvP (до 15 душ или 1 HP; более сильный случайный эффект имеет приоритет). Терзание копит единый заряд из бонусных душ и восстановленного здоровья. При полном заряде удар пустой рукой наносит урон и отбрасывает. Модификатор 5-го ранга: Shift + ПКМ пустой рукой по верхней стороне блока под ногами выпускает волну (3 урона, видимые цели в 5 блоках). Терзание можно отключить, сохранив накопление.</p>"
         ]
       },
       {
@@ -679,7 +777,7 @@ export const relicArticles = [
         ],
         "body": [
           "<p>3 XP for bonus souls or successful healing; 8 XP for releasing Torment.</p>",
-          "<p>3 XP за бонусные души или лечение; 8 XP за выпуск Мучения.</p>"
+          "<p>3 XP за бонусные души или лечение; 8 XP за выпуск Терзания.</p>"
         ]
       },
       {
@@ -701,6 +799,11 @@ export const relicArticles = [
       "factor": 0.24,
       "abilities": [
         {
+          "card": "abilities/absorption_ring/attunement",
+          "research": {
+            "coordinates": [[4, 7], [8, 10], [16, 15], [17, 20], [11, 27], [4, 28], [2, 24], [8, 20], [19, 8]],
+            "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 3], [2, 8]]
+          },
           "name": [
             "Absorption",
             "Поглощение"
@@ -760,10 +863,17 @@ export const relicArticles = [
           "requiredLevel": 0,
           "modifiers": [
             {
+              "rank": 1,
+              "text": [
+                "When soul storage is full, every 10 excess bonus souls restore 1 health, up to 4 health at a time. Healing has a 10-second cooldown.",
+                "При полном хранилище каждые 10 лишних душ от Поглощения восстанавливают 1 ед. здоровья, до 4 ед. за раз. Перезарядка лечения — 10 сек."
+              ]
+            },
+            {
               "rank": 5,
               "text": [
-                "Guaranteed effect on every fifth qualifying weapon hit",
-                "Гарантированный эффект каждого пятого подходящего удара"
+                "Every fifth damaging hit with a weapon or tool guarantees a steal of up to 15 souls or restores 1 health. A stronger random effect takes precedence.",
+                "Каждый пятый удар оружием или инструментом, который нанёс урон, гарантирует до 15 душ или восстанавливает 1 ед. здоровья. Более сильное случайное срабатывание сохраняется."
               ]
             }
           ],
@@ -777,9 +887,14 @@ export const relicArticles = [
           ]
         },
         {
+          "card": "abilities/absorption_ring/torment",
+          "research": {
+            "coordinates": [[2, 12], [9, 9], [15, 6], [17, 12], [12, 18], [6, 21], [4, 16], [13, 10], [18, 22]],
+            "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [1, 7], [7, 4], [4, 8]]
+          },
           "name": [
             "Torment",
-            "Мучение"
+            "Терзание"
           ],
           "stats": [
             {
@@ -816,10 +931,17 @@ export const relicArticles = [
           "requiredLevel": 0,
           "modifiers": [
             {
+              "rank": 3,
+              "text": [
+                "A successful strike or shockwave retains 15% of Torment's charge, or 30% if it kills at least one target.",
+                "После попадания сохраняет 15% заряда Терзания. Если удар или волна убивают хотя бы одну цель, сохраняет 30% заряда."
+              ]
+            },
+            {
               "rank": 5,
               "text": [
-                "Ground shockwave",
-                "Наземная ударная волна"
+                "Sneak and right-click the top of a block below your feet with an empty hand to release a shockwave. It deals 3 damage and knocks back visible targets within 5 blocks. Both attacks share the same charge.",
+                "Shift + ПКМ пустой рукой по верхней стороне блока под уровнем ног выпускает ударную волну. Она наносит 3 ед. урона и отбрасывает видимые цели в радиусе 5 блоков. Оба приёма используют один заряд."
               ]
             }
           ],
@@ -829,7 +951,7 @@ export const relicArticles = [
           ],
           "experience": [
             "+8 relic XP for releasing Torment.",
-            "+8 XP реликвии за высвобождение Мучения."
+            "+8 XP реликвии за высвобождение Терзания."
           ],
           "modes": [
             {
@@ -851,7 +973,7 @@ export const relicArticles = [
               "rank": 0,
               "description": [
                 "Charge still builds. Enable Torment to release it.",
-                "Заряд продолжает накапливаться. Включите Мучение для его высвобождения."
+                "Заряд продолжает накапливаться. Включите Терзание для его высвобождения."
               ]
             }
           ]
@@ -860,7 +982,7 @@ export const relicArticles = [
     },
     "summary": [
       "Gather extra souls and unleash Torment.",
-      "Собирайте дополнительные души и высвобождайте Мучение."
+      "Собирайте дополнительные души и высвобождайте Терзание."
     ],
     "accent": "#e3ba64",
     "lootChance": "15%",
@@ -966,22 +1088,22 @@ export const relicArticles = [
             {
               "rank": 1,
               "text": [
-                "10-second grace period",
-                "10 сек. защиты после подчинения"
+                "Compelled mobs cannot attack their caster for another 10 seconds after control ends.",
+                "Когда контроль заканчивается, подчинённые мобы ещё 10 сек. не могут атаковать заклинателя."
               ]
             },
             {
               "rank": 3,
               "text": [
-                "Peaceful and neutral creatures",
-                "Мирные и нейтральные существа"
+                "The pearl can also compel wild peaceful and neutral mobs with ground AI.",
+                "Жемчужина также подчиняет диких мирных и нейтральных мобов с наземным ИИ."
               ]
             },
             {
               "rank": 5,
               "text": [
-                "Strength I",
-                "Сила I"
+                "Compelled mobs gain the Strength I melee damage bonus for the duration of compulsion.",
+                "На время принуждения подчинённые мобы получают бонус Силы I к урону в ближнем бою."
               ]
             }
           ],
@@ -1038,6 +1160,16 @@ export const relicArticles = [
           "<p>12 relic XP per volley damaging at least one target.</p>",
           "<p>12 XP за залп с уроном хотя бы одной цели.</p>"
         ]
+      },
+      {
+        "title": [
+          "Where to find",
+          "Где найти"
+        ],
+        "body": [
+          "<p>Relics selects this item by weight. Its weight is 300. The chance depends on the other eligible relics.</p><ul><li><code>minecraft:chests/ancient_city</code></li></ul>",
+          "<p>Relics выбирает реликвию по весу. Вес этого предмета — 300. Шанс зависит от других подходящих реликвий.</p><ul><li><code>minecraft:chests/ancient_city</code></li></ul>"
+        ]
       }
     ],
     "group": "relics",
@@ -1050,8 +1182,8 @@ export const relicArticles = [
         {
           "card": "abilities/scalk_mask/attunement",
           "research": {
-            "coordinates": [[20, 4], [20, 23], [17, 5], [17, 22], [15, 6], [15, 21], [12, 7], [12, 21], [10, 8], [10, 20], [8, 10], [8, 18], [5, 11], [5, 17], [3, 13], [3, 15]],
-            "edges": [[14, 15], [12, 13], [10, 11], [8, 9], [6, 7], [4, 5], [2, 3], [0, 1]]
+            "coordinates": [[3, 16], [8, 11], [10, 16], [8, 21], [12, 7], [16, 16], [12, 25], [16, 4], [20, 10], [20, 22], [16, 28], [20, 16]],
+            "edges": [[0, 2], [1, 2], [2, 3], [4, 5], [5, 6], [7, 8], [9, 10], [2, 5], [8, 11], [11, 9], [5, 11]]
           },
           "name": [
             "Sonic Boom",
@@ -1112,10 +1244,24 @@ export const relicArticles = [
           "requiredLevel": 0,
           "modifiers": [
             {
+              "rank": 1,
+              "text": [
+                "While charging, only the wearer can see the outlines of hostile mobs through blocks within the range of the sonic boom.",
+                "Во время подготовки владелец видит сквозь блоки силуэты враждебных существ в пределах дальности удара."
+              ]
+            },
+            {
+              "rank": 3,
+              "text": [
+                "The sonic boom passes through the first target and deals 50% damage to the second. Each direction can hit two targets. Each target can take damage only once per volley.",
+                "Звуковой удар проходит сквозь первую цель и наносит второй 50% урона. До двух целей на направление. Каждая цель получает урон только один раз за залп."
+              ]
+            },
+            {
               "rank": 5,
               "text": [
-                "Four directional sonic booms",
-                "Четыре направленных звуковых удара"
+                "Releases four sonic booms simultaneously: forward, right, left and backward. All four share one soul cost and cooldown. Each target can take damage only once per volley.",
+                "Выпускает четыре звуковых удара одновременно: вперёд, вправо, влево и назад. Стоимость душ и перезарядка общие. Одна цель получает урон не более одного раза за залп."
               ]
             }
           ],
@@ -1135,7 +1281,10 @@ export const relicArticles = [
       "Подготовьте и выпустите звуковой удар."
     ],
     "accent": "#38c4c8",
-    "loot": null
+    "loot": [
+      "Ancient City chests",
+      "Сундуки Древнего города"
+    ]
   },
   {
     "mod": "reliquified",
@@ -1168,6 +1317,16 @@ export const relicArticles = [
           "<p>12 relic XP per completed combo.</p>",
           "<p>12 XP за успешную связку.</p>"
         ]
+      },
+      {
+        "title": [
+          "Where to find",
+          "Где найти"
+        ],
+        "body": [
+          "<p>Relics selects this item by weight. Its weight is 250. The chance depends on the other eligible relics.</p><ul><li><code>goety:chests/.*</code></li></ul>",
+          "<p>Relics выбирает реликвию по весу. Вес этого предмета — 250. Шанс зависит от других подходящих реликвий.</p><ul><li><code>goety:chests/.*</code></li></ul>"
+        ]
       }
     ],
     "group": "relics",
@@ -1178,6 +1337,11 @@ export const relicArticles = [
       "factor": 0.24,
       "abilities": [
         {
+          "card": "abilities/resonance_beads/attunement",
+          "research": {
+            "coordinates": [[3, 12], [6, 6], [14, 4], [18, 7], [14, 10], [19, 19], [16, 25], [8, 27], [4, 24], [8, 21], [11, 16]],
+            "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 10], [10, 9], [9, 8], [8, 7], [7, 6], [6, 5]]
+          },
           "name": [
             "Resonance",
             "Созвучие"
@@ -1207,10 +1371,24 @@ export const relicArticles = [
           "requiredLevel": 0,
           "modifiers": [
             {
+              "rank": 1,
+              "text": [
+                "A second spell from the same school refreshes the mark once. A different school is still required to complete the combo.",
+                "Повторное попадание заклинанием той же школы обновляет длительность метки один раз. Для завершения связки нужна другая школа."
+              ]
+            },
+            {
+              "rank": 3,
+              "text": [
+                "Completing a combo refunds 20% of the souls spent on the second spell, up to 50 souls. Free spells give no refund.",
+                "Успешная связка возвращает 20% душ, потраченных на второе заклинание, но не более 50 душ. Бесплатные заклинания не возвращают души."
+              ]
+            },
+            {
               "rank": 5,
               "text": [
-                "Quickening mode",
-                "Режим «Подхват»"
+                "Unlocks Quickening as an alternative to the shield.",
+                "Открывает режим «Подхват» вместо щита."
               ]
             }
           ],
@@ -1254,81 +1432,243 @@ export const relicArticles = [
       "Соединяйте заклинания разных школ."
     ],
     "accent": "#e8b263",
-    "loot": null
+    "loot": [
+      "Goety dungeon chests",
+      "Сундуки подземелий Goety"
+    ]
   },
   {
-    mod: 'reliquified',
-    id: 'underwater_whip',
-    title: ['Underwater Whip', 'Подводный хлыст'],
-    desc: ['Either hand · relicgoety:underwater_whip', 'Любая рука · relicgoety:underwater_whip'],
-    summary: [
-      'Strike with a water tentacle that gains new effects underwater.',
-      'Атакуйте водяным щупальцем, которое получает дополнительные свойства под водой.'
+    "mod": "reliquified",
+    "id": "underwater_whip",
+    "title": [
+      "Underwater Whip",
+      "Подводный хлыст"
     ],
-    sections: [],
-    group: 'relics',
-    icon: 'assets/relics/underwater_whip.png',
-    accent: '#5cc8e7',
-    progression: {
-      maxRank: 5,
-      initial: 10,
-      factor: 0.24,
-      abilities: [{
-        name: ['Water Whip', 'Водяной хлыст'],
-        stats: [
-          { label: ['Damage', 'Урон'], first: 4, best: 4, target: 8, unit: 'HP' },
-          { label: ['Base reach', 'Базовая дальность'], first: 4, best: 4, target: 8, unit: 'blocks' },
-          { label: ['Cooldown', 'Перезарядка'], first: 1.5, best: 1.5, target: 1, unit: 's', decimals: 2, divisions: 20 }
+    "desc": [
+      "Either hand · relicgoety:underwater_whip",
+      "Любая рука · relicgoety:underwater_whip"
+    ],
+    "summary": [
+      "Strike with a water tentacle that gains new effects underwater.",
+      "Атакуйте водяным щупальцем, которое получает дополнительные свойства под водой."
+    ],
+    "sections": [
+      {
+        "title": [
+          "Where to find",
+          "Где найти"
         ],
-        description: [
-          'Use the whip in either hand to hit enemies in front of you for {0} within {1}. Hold Use to repeat after {2}. A swing can hit several targets once each and costs no souls. Rank bonuses apply while your head is submerged.',
-          'Нажмите ПКМ с хлыстом в любой руке, чтобы нанести {0} урона противникам перед собой на расстоянии до {1}. Удерживайте ПКМ для повторных взмахов через {2}. Взмах поражает каждую цель один раз и не тратит души. Бонусы ранга действуют, когда голова под водой.'
-        ],
-        modifiers: [
-          { rank: 1, text: ['While submerged, reach increases by 2 blocks.', 'Под водой дальность увеличивается на 2 блока.'] },
-          { rank: 3, text: ['Underwater hits slow targets by 30% for 1.5 seconds. Further hits refresh the duration.', 'Подводные попадания замедляют цели на 30% на 1,5 сек. Повторные попадания обновляют длительность.'] },
-          { rank: 5, text: ['An underwater hit triggers one delayed return swing for half damage. It uses the same cooldown and checks its own hits.', 'Подводное попадание вызывает один отложенный обратный взмах с половиной урона. Взмах использует тот же откат и должен сам попасть по целям.'] }
-        ],
-        experience: ['+3 relic XP per swing that hits at least one target. Extra targets and return swings grant no extra XP.', '+3 опыта реликвии за взмах, попавший хотя бы по одной цели. За дополнительные цели и обратный взмах опыт не начисляется.']
-      }]
-    }
+        "body": [
+          "<p>Each matching chest loot table has a 15% chance to include this relic.</p><ul><li><code>goety:chests/dark_manor_treasure</code></li></ul>",
+          "<p>В каждой подходящей таблице добычи шанс получить эту реликвию составляет 15%.</p><ul><li><code>goety:chests/dark_manor_treasure</code></li></ul>"
+        ]
+      }
+    ],
+    "group": "relics",
+    "icon": "assets/relics/underwater_whip.png",
+    "accent": "#5cc8e7",
+    "progression": {
+      "maxRank": 5,
+      "initial": 10,
+      "factor": 0.24,
+      "abilities": [
+        {
+          "card": "abilities/underwater_whip/attunement",
+          "research": {
+            "coordinates": [[20, 6], [15, 3], [9, 4], [5, 10], [4, 16], [9, 19], [15, 21], [16, 25], [10, 28]],
+            "edges": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8]]
+          },
+          "name": [
+            "Water Whip",
+            "Водяной хлыст"
+          ],
+          "stats": [
+            {
+              "label": [
+                "Damage",
+                "Урон"
+              ],
+              "first": 4,
+              "best": 5,
+              "target": 8,
+              "unit": "HP"
+            },
+            {
+              "label": [
+                "Base reach",
+                "Базовая дальность"
+              ],
+              "first": 4,
+              "best": 5,
+              "target": 8,
+              "unit": "blocks"
+            },
+            {
+              "label": [
+                "Cooldown",
+                "Перезарядка"
+              ],
+              "first": 1.5,
+              "best": 1.4,
+              "target": 1,
+              "unit": "s",
+              "decimals": 2,
+              "divisions": 20
+            }
+          ],
+          "description": [
+            "Use the whip in either hand to hit enemies in front of you for {0} within {1}. Hold Use to repeat after {2}. A swing can hit several targets once each and costs no souls. Rank bonuses apply while your head is submerged.",
+            "Нажмите ПКМ с хлыстом в любой руке, чтобы нанести {0} урона противникам перед собой на расстоянии до {1}. Удерживайте ПКМ для повторных взмахов через {2}. Взмах поражает каждую цель один раз и не тратит души. Бонусы ранга действуют, когда голова под водой."
+          ],
+          "modifiers": [
+            {
+              "rank": 1,
+              "text": [
+                "While your head is submerged in water, the whip reaches 2 blocks farther.",
+                "При погружении головы в воду длина хлыста увеличивается на 2 блока."
+              ]
+            },
+            {
+              "rank": 3,
+              "text": [
+                "Underwater hits slow targets by 30% for 1.5 seconds. Further hits refresh the duration.",
+                "Подводные попадания замедляют цели на 30% на 1,5 сек. Повторные попадания обновляют длительность."
+              ]
+            },
+            {
+              "rank": 5,
+              "text": [
+                "A successful underwater hit produces one delayed return swing dealing 50% damage. It must hit targets itself, shares the original cooldown, and cannot produce another return swing.",
+                "Успешное подводное попадание вызывает один отложенный обратный взмах с 50% урона. Он должен самостоятельно попасть по целям, использует общий откат и не вызывает следующие взмахи."
+              ]
+            }
+          ],
+          "experience": [
+            "+3 relic XP per swing that hits at least one target. Extra targets and return swings grant no extra XP.",
+            "+3 опыта реликвии за взмах, попавший хотя бы по одной цели. За дополнительные цели и обратный взмах опыт не начисляется."
+          ]
+        }
+      ],
+      "qualityHint": [
+        "Quality affects starting values. The displayed values follow the same rounding rules as the game, so adjacent quality steps can match.",
+        "Качество влияет на начальные характеристики. Из-за округления в игре соседние деления шкалы могут показывать одинаковые значения."
+      ]
+    },
+    "loot": [
+      "Dark Manor treasury",
+      "Сокровищница Тёмного особняка"
+    ],
+    "lootChance": "15%"
   },
   {
-    mod: 'reliquified',
-    id: 'protective_belt',
-    title: ['Protective Belt', 'Защитный пояс'],
-    desc: ['Curios belt · relicgoety:protective_belt', 'Curios: пояс · relicgoety:protective_belt'],
-    summary: ['Equip the belt to gain rechargeable Goety shields.', 'Наденьте пояс, чтобы получить восстанавливаемые щиты Goety.'],
-    sections: [],
-    group: 'relics',
-    icon: 'assets/relics/protective_belt.png',
-    accent: '#bca1ef',
-    progression: {
-      maxRank: 5,
-      initial: 10,
-      factor: 0.24,
-      abilities: [{
-        "card": "abilities/protective_belt/attunement",
-        "research": {
-          "coordinates": [[7, 11], [15, 11], [15, 18], [7, 18], [11, 22], [11, 27], [0, 8], [5, 3], [17, 3], [21, 8], [21, 18], [0, 18]],
-          "edges": [[5, 11], [11, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 5], [0, 1], [1, 2], [0, 3], [3, 4], [4, 2]]
-        },
-        name: ['Bulwark', 'Оплот'],
-        stats: [
-          { label: ['Shields', 'Количество щитов'], first: 3, best: 3, target: 8, unit: '' },
-          { label: ['Recovery time', 'Время восстановления'], first: 120, best: 120, target: 90, unit: 's' }
+    "mod": "reliquified",
+    "id": "protective_belt",
+    "title": [
+      "Protective Belt",
+      "Защитный пояс"
+    ],
+    "desc": [
+      "Curios belt · relicgoety:protective_belt",
+      "Curios: пояс · relicgoety:protective_belt"
+    ],
+    "summary": [
+      "Equip the belt to gain rechargeable Goety shields.",
+      "Наденьте пояс, чтобы получить восстанавливаемые щиты Goety."
+    ],
+    "sections": [
+      {
+        "title": [
+          "Where to find",
+          "Где найти"
         ],
-        description: [
-          'Grants {0} Goety shields while equipped, without spending souls or replacing shields from spells. Strong hits can break several shields. After the last shield breaks, the full pool returns after {1}. Removing the belt or disabling the ability clears its shields and starts recovery.',
-          'Надетый пояс создаёт {0} щита Goety, не расходуя души и не заменяя щиты от заклинаний. Сильные удары могут разбить несколько щитов. После разрушения последнего щита весь запас восстанавливается за {1}. Снятие пояса или отключение способности убирает его щиты и запускает восстановление.'
-        ],
-        modifiers: [
-          { rank: 1, text: ['Each belt shield broken by a creature attack grants 3 souls. Fire and fall damage grant no souls.', 'За каждый щит пояса, разрушенный атакой существа, начисляется 3 души. Огонь и падение души не дают.'] },
-          { rank: 3, text: ['The damage threshold for breaking each additional belt shield increases by 5, from 15 to 20 with default Goety settings.', 'Порог урона для разрушения каждого дополнительного щита пояса повышается на 5, с 15 до 20 при стандартных настройках Goety.'] },
-          { rank: 5, text: ['When damage breaks the last belt shield, gain Resistance I for 3 seconds.', 'При разрушении последнего щита уроном вы получаете Сопротивление I на 3 сек.'] }
-        ],
-        experience: ['+3 relic XP per belt shield broken by damage.', '+3 опыта реликвии за каждый щит пояса, разрушенный уроном.']
-      }]
-    }
+        "body": [
+          "<p>Each matching chest loot table has a 15% chance to include this relic.</p><ul><li><code>goety:chests/blacksmith_treasure</code></li><li><code>goety:chests/assembly_treasure</code></li></ul>",
+          "<p>В каждой подходящей таблице добычи шанс получить эту реликвию составляет 15%.</p><ul><li><code>goety:chests/blacksmith_treasure</code></li><li><code>goety:chests/assembly_treasure</code></li></ul>"
+        ]
+      }
+    ],
+    "group": "relics",
+    "icon": "assets/relics/protective_belt.png",
+    "accent": "#bca1ef",
+    "progression": {
+      "maxRank": 5,
+      "initial": 10,
+      "factor": 0.24,
+      "abilities": [
+        {
+          "card": "abilities/protective_belt/attunement",
+          "research": {
+            "coordinates": [[7, 11], [15, 11], [15, 18], [7, 18], [11, 22], [11, 27], [0, 8], [5, 3], [17, 3], [21, 8], [21, 18], [0, 18]],
+            "edges": [[5, 11], [11, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 5], [0, 1], [1, 2], [0, 3], [3, 4], [4, 2]]
+          },
+          "name": [
+            "Bulwark",
+            "Оплот"
+          ],
+          "stats": [
+            {
+              "label": [
+                "Shields",
+                "Количество щитов"
+              ],
+              "first": 3,
+              "best": 4,
+              "target": 8,
+              "unit": ""
+            },
+            {
+              "label": [
+                "Recovery time",
+                "Время восстановления"
+              ],
+              "first": 120,
+              "best": 114,
+              "target": 90,
+              "unit": "s"
+            }
+          ],
+          "description": [
+            "Grants {0} Goety shields while equipped, without spending souls or replacing shields from spells. Strong hits can break several shields. After the last shield breaks, the full pool returns after {1}. Removing the belt or disabling the ability clears its shields and starts recovery.",
+            "Надетый пояс создаёт {0} щита Goety, не расходуя души и не заменяя щиты от заклинаний. Сильные удары могут разбить несколько щитов. После разрушения последнего щита весь запас восстанавливается за {1}. Снятие пояса или отключение способности убирает его щиты и запускает восстановление."
+          ],
+          "modifiers": [
+            {
+              "rank": 1,
+              "text": [
+                "Each belt shield broken by a creature attack grants 3 souls. Fire damage, fall damage and removing the belt grant no souls.",
+                "Каждый щит пояса, разрушенный атакой существа, даёт 3 души. Урон от огня, падения и снятие пояса души не дают."
+              ]
+            },
+            {
+              "rank": 3,
+              "text": [
+                "Increases the damage required to break each additional belt shield by 5. With default Goety settings, the threshold rises from 15 to 20 damage. Shields from other sources are unchanged.",
+                "Порог урона для разрушения каждого дополнительного щита пояса повышается на 5. При стандартных настройках Goety — с 15 до 20 ед. На щиты из других источников не влияет."
+              ]
+            },
+            {
+              "rank": 5,
+              "text": [
+                "When damage breaks the last belt shield, grants Resistance I for 3 seconds, reducing applicable damage by 20%.",
+                "После разрушения последнего щита пояса уроном накладывает Сопротивление I на 3 сек., снижая подходящий урон на 20%."
+              ]
+            }
+          ],
+          "experience": [
+            "+3 relic XP per belt shield broken by damage.",
+            "+3 опыта реликвии за каждый щит пояса, разрушенный уроном."
+          ]
+        }
+      ],
+      "qualityHint": [
+        "Quality affects starting values. The displayed values follow the same rounding rules as the game, so adjacent quality steps can match.",
+        "Качество влияет на начальные характеристики. Из-за округления в игре соседние деления шкалы могут показывать одинаковые значения."
+      ]
+    },
+    "loot": [
+      "Blacksmith and Assembly treasuries",
+      "Сокровищницы Зловещей кузницы и Чёрного собрания"
+    ],
+    "lootChance": "15%"
   }
 ];
